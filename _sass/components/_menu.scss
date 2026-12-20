@@ -5,47 +5,51 @@
 // Primary Breakfast / Evening Switcher
 .menu-switcher-wrap {
   margin-top: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
+  width: 100%;
 }
 
 .menu-switcher {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  padding: 0.4rem;
-  background-color: #ffffff;
-  border: 2px solid $fiesta-gold;
-  border-radius: $border-radius-pill;
-  box-shadow: $shadow-sm;
+  width: min(100%, 920px);
+  margin-inline: auto;
+
+  @include media-up($breakpoint-lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .menu-tab {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0.55rem 1.25rem;
-  border: 0;
-  border-radius: $border-radius-pill;
-  background-color: transparent;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 58px;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid $border-color;
+  border-radius: $border-radius;
+  background-color: rgba(255, 255, 255, 0.92);
   color: $dj-purple;
   font-weight: 800;
   font-size: 0.95rem;
+  line-height: 1.15;
+  text-align: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
   &:hover {
     background-color: $dj-cream;
+    border-color: $fiesta-gold;
+    transform: translateY(-1px);
   }
 
   &[aria-selected="true"] {
+    border-color: transparent;
     background-color: $dj-purple;
     color: $dj-cream;
-    box-shadow: 0 3px 10px rgba(87, 43, 20, 0.2);
+    box-shadow: $shadow-sm;
   }
 
   &[data-menu-tab="desayunos"][aria-selected="true"] {
@@ -70,6 +74,7 @@
 }
 
 .menu-tab-sub {
+  display: block;
   font-weight: 600;
   opacity: 0.88;
   font-size: 0.85em;

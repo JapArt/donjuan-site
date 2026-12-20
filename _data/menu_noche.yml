@@ -4,8 +4,6 @@ label_en: "Evening Menu"
 subtitle_es: "Tacos al pastor, burritos, gringas, nachos, tortas y fajitas"
 subtitle_en: "Traditional Mexican tacos, burritos, gringas, nachos, tortas & fajitas"
 pdf_url: "/images/donjuan-menu.pdf"
-note_es: "* Camarón / Shrimp"
-note_en: "Precios en pesos mexicanos (MXN) · Prices in MXN"
 
 categories:
   - id: "entradas"
