@@ -1,0 +1,22 @@
+// =============================================================================
+// Spacing Utilities
+// =============================================================================
+
+@each $k, $v in $spacers {
+  .m-#{$k} { margin: $v; }
+  .mt-#{$k} { margin-top: $v; }
+  .mb-#{$k} { margin-bottom: $v; }
+  .ms-#{$k} { margin-left: $v; }
+  .me-#{$k} { margin-right: $v; }
+
+  .p-#{$k} { padding: $v; }
+  .pt-#{$k} { padding-top: $v; }
+  .pb-#{$k} { padding-bottom: $v; }
+  .ps-#{$k} { padding-left: $v; }
+  .pe-#{$k} { padding-right: $v; }
+
+  .gap-#{$k} { gap: $v; }
+}
+
+.mx-auto { margin-inline: auto; }
+.my-auto { margin-block: auto; }

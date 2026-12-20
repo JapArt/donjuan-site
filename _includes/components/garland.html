@@ -1,0 +1,24 @@
+{% comment %}
+  Papel picado festive garland SVG echoing donjuan-menu.pdf & donjuan-desayunos.pdf
+{% endcomment %}
+<div class="garland-strip" aria-hidden="true">
+  <svg viewBox="0 0 1200 72" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+    <path d="M-20 6 Q 300 42 600 8 Q 900 42 1220 6" stroke="#572b14" stroke-width="2" stroke-opacity="0.35" fill="none"/>
+    {% assign flags = "60:18:#f07010:6,130:27:#e80060:4,200:32:#00a898:1,270:32:#f8a008:-2,340:28:#e80060:-5,410:21:#00a898:-8,520:14:#f07010:5,590:18:#f8a008:2,660:22:#e80060:-2,730:27:#00a898:-5,800:30:#f07010:-8,910:24:#e80060:6,980:29:#00a898:3,1050:31:#f8a008:-1,1120:26:#f07010:-5" | split: "," %}
+    {% for flag in flags %}
+      {% assign parts = flag | split: ":" %}
+      <g transform="translate({{ parts[0] }}, {{ parts[1] }}) rotate({{ parts[3] }})">
+        <path d="M-26 0 H26 V32 L21 36 L16 32 L11 36 L6 32 L0 36 L-6 32 L-11 36 L-16 32 L-21 36 L-26 32 Z" fill="{{ parts[2] }}"/>
+        <circle cx="0" cy="17" r="4" fill="#fffdf7"/>
+        <circle cx="0" cy="8" r="2.2" fill="#fffdf7"/>
+        <circle cx="0" cy="26" r="2.2" fill="#fffdf7"/>
+        <circle cx="-9" cy="17" r="2.2" fill="#fffdf7"/>
+        <circle cx="9" cy="17" r="2.2" fill="#fffdf7"/>
+        <circle cx="-15" cy="9" r="1.8" fill="#fffdf7"/>
+        <circle cx="15" cy="9" r="1.8" fill="#fffdf7"/>
+        <circle cx="-15" cy="25" r="1.8" fill="#fffdf7"/>
+        <circle cx="15" cy="25" r="1.8" fill="#fffdf7"/>
+      </g>
+    {% endfor %}
+  </svg>
+</div>

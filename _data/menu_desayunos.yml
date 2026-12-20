@@ -1,0 +1,142 @@
+id: "desayunos"
+label_es: "Desayunos"
+label_en: "Breakfast Menu"
+subtitle_es: "Chilaquiles, huevos al gusto, motuleños, hotcakes y más"
+subtitle_en: "Authentic Mexican breakfast classics and sweet favorites"
+pdf_url: "/images/donjuan-desayunos.pdf"
+note_es: "Precios en pesos mexicanos (MXN)"
+note_en: "Prices in Mexican Pesos (MXN)"
+
+categories:
+  - id: "clasicos-desayuno"
+    title_es: "Clásicos de Desayuno"
+    title_en: "Breakfast Classics"
+    accent: "teal"
+    highlight_bg: true
+    description_es: "Sabor casero mexicano recién hecho para empezar el día."
+    description_en: "Traditional homemade Mexican breakfast dishes."
+    layout: "breakfast_cards"
+    items:
+      - name_es: "Chilaquiles Rojos o Verdes"
+        name_en: "Red or Green Chilaquiles"
+        accent: "indigo"
+        highlight_bg: true
+        image: "/assets/images/desayunos/chilaquiles.webp"
+        image_alt: "Chilaquiles rojos y verdes servidos con crema, queso y cebolla"
+        variants:
+          - label_es: "Con huevo"
+            label_en: "With eggs"
+            price: 150
+          - label_es: "Con pollo"
+            label_en: "With chicken"
+            price: 180
+          - label_es: "Con bistec"
+            label_en: "With steak"
+            price: 220
+      - name_es: "Omelette o Huevos Revueltos"
+        name_en: "Omelette or Scrambled Eggs"
+        accent: "teal"
+        desc_es: "Elige 2 ingredientes, acompañados de frijol refrito y papas."
+        desc_en: "Choose two ingredients. Served with refried beans and potatoes."
+        price: 150
+        image: "/assets/images/desayunos/omelette.webp"
+        image_alt: "Omelette servido con frijoles refritos y papas salteadas"
+        options:
+          - "Jamón / Ham"
+          - "Queso / Cheese"
+          - "Champiñón / Mushrooms"
+          - "Chorizo"
+          - "Espinaca / Spinach"
+          - "A la Mexicana (tomate, cebolla y chile)"
+      - name_es: "Motuleños"
+        name_en: "Motuleño-style Eggs"
+        accent: "pink"
+        desc_es: "Rica tostada con frijolito, huevo estrellado y nuestra deliciosa salsa."
+        desc_en: "Crispy tostada with beans, fried egg and our delicious sauce."
+        price: 190
+        image: "/assets/images/desayunos/motulenos.webp"
+        image_alt: "Huevos motuleños sobre tostada crujiente con salsa y frijoles"
+      - name_es: "Huevos Rancheros"
+        name_en: "Ranch-style Eggs"
+        accent: "orange"
+        price: 190
+      - name_es: "Enchiladas Rojas o Verdes"
+        name_en: "Red or Green Enchiladas"
+        accent: "indigo"
+        desc_es: "Rellenas de pollito o huevo."
+        desc_en: "Filled with chicken or eggs."
+        price: 160
+      - name_es: "Molletes"
+        name_en: "With chorizo or ham"
+        accent: "teal"
+        desc_es: "Con chorizo o jamón. Pan con frijol y queso manchego gratinado, acompañado de pico de gallo."
+        desc_en: "Toasted bread with refried beans, melted Manchego cheese and pico de gallo."
+        price: 100
+
+  - id: "dulces-fruta"
+    title_es: "Dulces y Fruta"
+    title_en: "Sweet & Fresh"
+    accent: "pink"
+    description_es: "Opciones dulces y frescas para las mañanas en la isla."
+    description_en: "Sweet griddle favorites and tropical fresh fruit."
+    layout: "breakfast_cards"
+    items:
+      - name_es: "Pan Francés"
+        name_en: "French Toast"
+        accent: "pink"
+        desc_es: "Con fruta o tocino."
+        desc_en: "With fruit or bacon."
+        price: 180
+        image: "/assets/images/desayunos/pan-frances.webp"
+        image_alt: "Pan francés dorado acompañado con fruta fresca"
+      - name_es: "Hotcakes (3 pz)"
+        name_en: "Pancakes (3 pcs)"
+        accent: "cyan"
+        desc_es: "Con fruta o tocino."
+        desc_en: "With fruit or bacon."
+        price: 180
+        image: "/assets/images/desayunos/hotcakes.webp"
+        image_alt: "Tres hotcakes esponjosos con fruta fresca"
+      - name_es: "Plato de Frutas"
+        name_en: "Fresh Fruit Platter"
+        accent: "orange"
+        desc_es: "Con yogurt y granola."
+        desc_en: "With yogurt and granola."
+        price: 160
+        image: "/assets/images/desayunos/frutas.webp"
+        image_alt: "Plato de frutas frescas con yogurt y granola"
+        tags:
+          - "vegetarian"
+
+  - id: "antojitos-desayuno"
+    title_es: "Quesadillas y Burritos"
+    title_en: "Breakfast Favorites"
+    accent: "gold"
+    highlight_bg: true
+    description_es: "Calientitos y recién hechos al comal."
+    description_en: "Fresh off the griddle."
+    layout: "breakfast_cards"
+    items:
+      - name_es: "Orden de Quesadillas"
+        name_en: "Cheese Quesadillas"
+        accent: "indigo"
+        image: "/assets/images/desayunos/quesadillas.webp"
+        image_alt: "Orden de quesadillas doradas con pico de gallo"
+        variants:
+          - label_es: "Sencillas"
+            label_en: "Plain"
+            price: 150
+            tags:
+              - "vegetarian"
+          - label_es: "Con jamón o champiñones"
+            label_en: "With ham or mushrooms"
+            price: 180
+      - name_es: "Burritos de Huevo a la Mexicana"
+        name_en: "Mexican-style Egg Burritos"
+        accent: "orange"
+        price: 220
+        image: "/assets/images/desayunos/burritos-huevo.webp"
+        image_alt: "Burritos de huevo a la mexicana con pico de gallo"
+        tags:
+          - "vegetarian"
+

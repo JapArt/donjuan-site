@@ -1,0 +1,101 @@
+{% assign menu = site.data.menu_alcohol %}
+
+<div class="category-nav-wrap" data-category-nav="alcohol" hidden>
+  <div class="container">
+    <nav class="category-nav" aria-label="Categorías de bebidas alcohólicas">
+      {% for cat in menu.categories %}
+        <a href="#cat-{{ cat.id }}" class="category-pill accent-{{ cat.accent }}" data-cat-link="{{ cat.id }}">
+          <span class="category-dot" aria-hidden="true"></span>
+          <span>{{ cat.title_es }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</div>
+
+<section
+  id="panel-alcohol"
+  class="menu-panel"
+  role="tabpanel"
+  aria-labelledby="tab-alcohol"
+  data-menu-panel="alcohol"
+  hidden
+>
+  <div class="container">
+    <div class="menu-panel-header">
+      <div>
+        <h2 class="font-display fs-2 fw-bold text-secondary">
+          {{ menu.label_es }}
+          <span class="font-script text-primary" style="font-size: 0.85em;">· {{ menu.label_en }}</span>
+        </h2>
+        <p class="text-muted fs-6 mt-1">
+          {{ menu.subtitle_es }} — <em>{{ menu.note_es }} · {{ menu.note_en }}</em>
+        </p>
+      </div>
+    </div>
+
+    <div class="menu-filter-bar" data-filter-controls="alcohol">
+      <label class="search-box" aria-label="Buscar cócteles y cervezas">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" placeholder="Buscar margarita, cerveza..." data-menu-search="alcohol" />
+      </label>
+    </div>
+
+    <div class="empty-state" data-empty-state="alcohol" hidden>
+      <p class="fw-bold fs-4 text-secondary">No encontramos bebidas con ese filtro.</p>
+      <p class="fs-6 mt-1">Prueba otra búsqueda o limpia el filtro.</p>
+    </div>
+
+    <div class="menu-category-grid alcohol-category-grid">
+      {% for cat in menu.categories %}
+        <section id="cat-{{ cat.id }}" class="menu-section accent-{{ cat.accent }}{% if cat.highlight_bg %} is-highlight{% endif %}" data-menu-section="alcohol">
+          <div class="menu-section-head">
+            <div class="menu-section-title-group">
+              <h3 class="menu-section-title">{{ cat.title_es }}</h3>
+              <span class="menu-section-sub">{{ cat.title_en }}</span>
+            </div>
+            <div class="diamond-divider" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
+
+          <p class="menu-section-desc">
+            {{ cat.description_es }} {% if cat.description_en %}<em>{{ cat.description_en }}</em>{% endif %}
+          </p>
+
+          <div class="menu-rows">
+            {% for item in cat.items %}
+              <div class="menu-row" data-menu-item data-search="{{ item.name_es | downcase }} {{ item.name_en | downcase }} {{ cat.title_es | downcase }}" data-tags="">
+                <div class="d-flex align-items-start gap-3 flex-grow-1">
+                  {% if item.image %}
+                    <img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.name_es }}" class="menu-item-thumb" loading="lazy" />
+                  {% endif %}
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                      <div>
+                        <span class="menu-item-name">{{ item.name_es }}</span>
+                        {% if item.name_en and item.name_en != item.name_es %}<span class="menu-item-en">{{ item.name_en }}</span>{% endif %}
+                      </div>
+                      {% if item.price %}<span class="price-tag">${{ item.price }}</span>{% endif %}
+                    </div>
+                    {% if item.variants %}
+                      <div class="menu-variants">
+                        {% for v in item.variants %}
+                          <div class="menu-variant">
+                            <span><strong>{{ v.label_es }}</strong> <em class="text-muted">· {{ v.label_en }}</em></span>
+                            <span class="price-tag">${{ v.price }}</span>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+// =============================================================================
+// Fiesta Decorative Elements (echoing PDF ornaments)
+// =============================================================================
+
+.diamond-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cat-vivid, $fiesta-pink);
+  vertical-align: middle;
+
+  span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border: 2px solid currentColor;
+    transform: rotate(45deg);
+    border-radius: 1px;
+  }
+
+  span:nth-child(even) {
+    background-color: currentColor;
+  }
+}
+
+.dotted-rule {
+  border: 0;
+  border-top: 3px dotted var(--cat-vivid, $fiesta-gold);
+  margin: 0.75rem 0;
+  opacity: 0.75;
+}
+
+.flower-mark {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}

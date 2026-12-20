@@ -1,0 +1,61 @@
+// =============================================================================
+// Badges & Price Pills
+// =============================================================================
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: $border-radius-pill;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.badge-veg {
+  background-color: #e6f5ec;
+  color: #16653d;
+  border: 1px solid #b7e1c8;
+}
+
+.badge-seafood {
+  background-color: #e6f4fb;
+  color: #005b82;
+  border: 1px solid #b0dcf0;
+}
+
+.badge-popular {
+  background-color: #fff3d6;
+  color: #824d00;
+  border: 1px solid #f7d683;
+}
+
+// Iconic hot-pink price pill from donjuan-desayunos.pdf
+.price-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.8rem;
+  border-radius: $border-radius-pill;
+  background-color: #d40055;
+  color: #ffffff;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// Clean high-contrast tabular price from donjuan-menu.pdf
+.price-tag {
+  font-family: $font-family-base;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--cat-text, $accent-cyan-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

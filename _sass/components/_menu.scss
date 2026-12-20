@@ -1,0 +1,677 @@
+// =============================================================================
+// Menu Switcher, Category Bar, Sections, Tables, Cards & Story
+// =============================================================================
+
+// Primary Breakfast / Evening Switcher
+.menu-switcher-wrap {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  background-color: #ffffff;
+  border: 2px solid $fiesta-gold;
+  border-radius: $border-radius-pill;
+  box-shadow: $shadow-sm;
+}
+
+.menu-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: $border-radius-pill;
+  background-color: transparent;
+  color: $dj-purple;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: $dj-cream;
+  }
+
+  &[aria-selected="true"] {
+    background-color: $dj-purple;
+    color: $dj-cream;
+    box-shadow: 0 3px 10px rgba(87, 43, 20, 0.2);
+  }
+
+  &[data-menu-tab="desayunos"][aria-selected="true"] {
+    background-color: $accent-teal-text;
+    color: #ffffff;
+  }
+
+  &[data-menu-tab="noche"][aria-selected="true"] {
+    background-color: $fiesta-orange;
+    color: #ffffff;
+  }
+
+  &[data-menu-tab="bebidas"][aria-selected="true"] {
+    background-color: $fiesta-cyan;
+    color: #ffffff;
+  }
+
+  &[data-menu-tab="alcohol"][aria-selected="true"] {
+    background-color: $fiesta-crimson;
+    color: #ffffff;
+  }
+}
+
+.menu-tab-sub {
+  font-weight: 600;
+  opacity: 0.88;
+  font-size: 0.85em;
+}
+
+// Sticky category jump navigation
+.category-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(0, 168, 232, 0.2);
+  border-bottom: 2px solid rgba(232, 0, 96, 0.2);
+  padding: 0.65rem 0;
+}
+
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.category-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  border-radius: $border-radius-pill;
+  background-color: #ffffff;
+  border: 1.5px solid $border-color;
+  color: $dj-purple;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &.is-active {
+    background-color: var(--cat-soft, $dj-cream-warm);
+    border-color: var(--cat-vivid, $fiesta-orange);
+    color: var(--cat-text, $dj-brown);
+  }
+}
+
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--cat-vivid, $fiesta-orange);
+}
+
+// Menu intro strip & filter bar
+.menu-panel {
+  padding-top: 1.5rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.menu-panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+
+  @include media-up($breakpoint-md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.menu-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 340px;
+
+  input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 0.95rem 0.5rem 2.35rem;
+    border-radius: $border-radius-pill;
+    border: 1.5px solid $border-color;
+    background-color: #ffffff;
+    font-size: 0.92rem;
+
+    &::placeholder {
+      color: #826d60;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--dj-accent-active, $fiesta-orange);
+      box-shadow: 0 0 0 3px rgba(240, 112, 16, 0.16);
+    }
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: $dj-muted;
+    pointer-events: none;
+  }
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  border-radius: $border-radius-pill;
+  border: 1.5px solid $border-color;
+  background-color: #ffffff;
+  color: $dj-brown;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: $success;
+  }
+
+  &[aria-pressed="true"] {
+    background-color: #e6f5ec;
+    border-color: $success;
+    color: #16653d;
+  }
+}
+
+// Category Section Container
+.menu-section {
+  scroll-margin-top: 72px;
+  margin-bottom: 2.25rem;
+  padding: 1.25rem;
+  border-radius: 0.85rem;
+  background-color: $surface;
+  border: 1.5px solid rgba(44, 31, 89, 0.12);
+  border-top: 5px solid var(--cat-vivid, $fiesta-orange);
+  box-shadow: $shadow-sm;
+
+  @include media-up($breakpoint-md) {
+    padding: 1.75rem;
+  }
+
+  &.is-highlight {
+    background: linear-gradient(180deg, #fefec8 0%, #fffdf0 100%);
+    border-color: #eedf8d;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.menu-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 3px dotted var(--cat-vivid, $fiesta-orange);
+}
+
+.menu-section-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.menu-section-title {
+  font-family: $font-display;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  line-height: 1.05;
+  color: var(--cat-text, $dj-brown);
+  letter-spacing: -0.02em;
+}
+
+.menu-section-sub {
+  font-family: $font-script;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--cat-text, $dj-muted);
+}
+
+.menu-section-desc {
+  margin-top: -0.35rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: $dj-ink;
+
+  em {
+    color: $dj-muted;
+  }
+}
+
+// Category panels form the desktop masonry layout. Items inside each panel
+// keep their original layout and remain one column on smaller screens.
+.menu-category-grid {
+  @include media-up($breakpoint-lg) {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+
+  > .menu-section {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    break-inside: avoid;
+  }
+}
+
+// Beverage categories get the same two-column desktop masonry treatment,
+// with a little extra breathing room for their compact lists.
+.beverage-category-grid {
+  .menu-section {
+    padding-block: 1.5rem;
+  }
+
+  .menu-section-desc {
+    max-width: 42rem;
+  }
+}
+
+.alcohol-category-grid {
+  .menu-section {
+    padding-block: 1.5rem;
+  }
+
+  .menu-section-desc {
+    max-width: 42rem;
+  }
+}
+
+// Tacos Maíz / Harina price matrix table (faithful to donjuan-menu.pdf)
+.taco-matrix-wrap {
+  overflow-x: auto;
+}
+
+.taco-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: 0.85rem 0.75rem;
+    vertical-align: middle;
+    border-bottom: 1.5px solid rgba(248, 160, 8, 0.28);
+  }
+
+  thead th {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: $dj-purple;
+    text-align: center;
+    background-color: #fdf89e;
+    border-bottom: 2px solid #e6cb45;
+
+    &:first-child {
+      text-align: left;
+      background-color: transparent;
+      border-bottom-color: rgba(248, 160, 8, 0.35);
+    }
+
+    &:nth-child(2) {
+      border-top-left-radius: $border-radius-sm;
+    }
+
+    &:last-child {
+      border-top-right-radius: $border-radius-sm;
+    }
+  }
+
+  .col-sub {
+    display: block;
+    font-family: $font-family-base;
+    font-style: italic;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $dj-muted;
+  }
+
+  tbody td.price-cell {
+    text-align: center;
+    background-color: rgba(252, 248, 128, 0.26);
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: $accent-orange-text;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tfoot td {
+    background-color: #fdf68e;
+    font-weight: 800;
+    color: $dj-brown;
+    border-top: 2px solid #e6cb45;
+    border-bottom: 0;
+
+    &:first-child {
+      border-bottom-left-radius: $border-radius-sm;
+    }
+
+    &:last-child {
+      border-bottom-right-radius: $border-radius-sm;
+      text-align: center;
+      font-family: $font-display;
+      font-size: 1.15rem;
+      color: $accent-orange-text;
+    }
+  }
+}
+
+// Protein tier rows (Burritos, Gringas, Nachos, Tortas, Fajitas)
+.menu-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed rgba(44, 31, 89, 0.16);
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0.25rem;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.menu-item-name {
+  font-weight: 800;
+  font-size: 1rem;
+  color: $dj-ink;
+  line-height: 1.3;
+}
+
+.menu-item-en {
+  display: block;
+  font-style: italic;
+  font-size: 0.875rem;
+  color: $dj-muted;
+  margin-top: 0.15rem;
+}
+
+.menu-item-desc {
+  font-size: 0.9rem;
+  color: $dj-ink;
+  margin-top: 0.25rem;
+
+  em {
+    color: $dj-muted;
+  }
+}
+
+.menu-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.menu-variant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--cat-soft, $dj-cream);
+  border-radius: $border-radius-sm;
+  font-size: 0.92rem;
+}
+
+.menu-item-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: $border-radius-sm;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid $border-color;
+
+  @include media-up($breakpoint-sm) {
+    width: 92px;
+    height: 92px;
+  }
+}
+
+.menu-feature-photo {
+  width: 100%;
+  border-radius: $border-radius;
+  object-fit: cover;
+  border: 2px solid $border-color;
+  box-shadow: $shadow-sm;
+  max-height: 300px;
+
+  &.is-tall {
+    @include media-up($breakpoint-md) {
+      max-height: 360px;
+    }
+  }
+}
+
+.taco-matrix-image {
+  height: 180px;
+  max-height: 180px;
+  object-fit: cover;
+}
+
+// Specials drinks cards (Limonada de Fresa, Agua de Mango)
+.special-drink-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  border-radius: $border-radius;
+  background-color: var(--cat-soft, $dj-cream);
+  border: 2px solid var(--cat-vivid, $fiesta-pink);
+  height: 100%;
+
+  img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: $shadow-sm;
+    flex-shrink: 0;
+  }
+}
+
+.special-drink-name {
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--cat-text, $dj-brown);
+  line-height: 1.15;
+}
+
+// Breakfast Dish Cards (faithful to donjuan-desayunos.pdf)
+.breakfast-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  border-radius: $border-radius;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(44, 31, 89, 0.14);
+  box-shadow: $shadow-sm;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+  &.is-soft-bg {
+    background-color: #fffde6;
+    border-color: #efe292;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.breakfast-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.breakfast-plate-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.85rem;
+  padding-top: 0.25rem;
+}
+
+.breakfast-plate-img {
+  max-width: 195px;
+  max-height: 145px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(87, 43, 20, 0.14));
+}
+
+.option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.option-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: $border-radius-pill;
+  background-color: var(--cat-soft, $dj-cream);
+  color: $dj-brown;
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: $fiesta-pink;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+}
+
+// Flavor pills for Malteadas
+.flavor-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.flavor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: $border-radius-pill;
+  background-color: var(--cat-soft, #f0effa);
+  color: var(--cat-text, $accent-indigo-text);
+  font-weight: 800;
+  font-size: 0.92rem;
+  border: 1px solid rgba(80, 72, 152, 0.18);
+}
+
+// Featured Burger Sub-block in Entradas
+.burger-callout {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: $border-radius;
+  background-color: #fff9e6;
+  border: 2px dashed $fiesta-gold;
+}
+
+// Empty search state
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: $dj-muted;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Location & PDFs strip
+.info-strip {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #fff9e6 0%, #fff0f7 52%, #ebf8ff 100%);
+  border: 1.5px solid rgba(232, 0, 96, 0.22);
+
+  @include media-up($breakpoint-md) {
+    padding: 2rem;
+  }
+}

@@ -1,0 +1,109 @@
+id: "alcohol"
+label_es: "Cócteles y Cervezas"
+label_en: "Cocktails & Beer"
+subtitle_es: "Cócteles, destilados, bebidas preparadas y cervezas disponibles todo el día"
+subtitle_en: "Cocktails, spirits, prepared drinks and beer available all day"
+note_es: "Precios en pesos mexicanos (MXN)"
+note_en: "Prices in Mexican Pesos (MXN)"
+
+categories:
+  - id: "cocteles"
+    title_es: "Cócteles"
+    title_en: "Cocktails"
+    accent: "crimson"
+    description_es: "Cócteles clásicos y favoritos de la casa."
+    description_en: "Classic cocktails and house favorites."
+    layout: "items_list"
+    items:
+      - name_es: "Cadillac"
+        name_en: "Cadillac Margarita"
+        price: 250
+        image: "/images/products/cadillac-margarita-26-1200.jpg"
+        image_alt: "Cadillac Margarita"
+      - name_es: "Daikiri"
+        name_en: "Daiquiri"
+        price: 170
+      - name_es: "Margarita"
+        name_en: "Margarita"
+        price: 170
+      - name_es: "Mezcalita"
+        name_en: "Mezcalita"
+        price: 200
+      - name_es: "Mojito"
+        name_en: "Mojito"
+        price: 170
+      - name_es: "Paloma"
+        name_en: "Paloma"
+        price: 160
+      - name_es: "Piña Colada"
+        name_en: "Piña Colada"
+        price: 170
+      - name_es: "Tequila Sunrise"
+        name_en: "Tequila Sunrise"
+        price: 170
+
+  - id: "preparadas"
+    title_es: "Bebidas Preparadas"
+    title_en: "Prepared Drinks"
+    accent: "pink"
+    description_es: "Micheladas y mezclas preparadas para disfrutar frías."
+    description_en: "Cold micheladas and mixed drinks."
+    layout: "items_list"
+    items:
+      - name_es: "Michelada"
+        name_en: "Michelada"
+        variants:
+          - label_es: "XX"
+            label_en: "XX"
+            price: 110
+          - label_es: "Victoria"
+            label_en: "Victoria"
+            price: 110
+          - label_es: "Corona"
+            label_en: "Corona"
+            price: 110
+      - name_es: "Voka Soda"
+        name_en: "Vodka Soda"
+        price: 170
+      - name_es: "Cuba Libre"
+        name_en: "Cuba Libre"
+        price: 170
+
+  - id: "shots-destilados"
+    title_es: "Shots y Destilados"
+    title_en: "Shots & Spirits"
+    accent: "indigo"
+    description_es: "Shots y destilados para brindar."
+    description_en: "Shots and spirits for your toast."
+    layout: "items_list"
+    items:
+      - name_es: "Don Julio 70"
+        name_en: "Don Julio 70"
+        price: 160
+      - name_es: "Shot de Mezcal"
+        name_en: "Mezcal Shot"
+        price: 150
+      - name_es: "Shot de Tequila"
+        name_en: "Tequila Shot"
+        price: 100
+      - name_es: "Shot de Vodka"
+        name_en: "Vodka Shot"
+        price: 120
+
+  - id: "cervezas"
+    title_es: "Cervezas"
+    title_en: "Beer"
+    accent: "gold"
+    description_es: "Cervezas disponibles."
+    description_en: "Available beers."
+    layout: "items_list"
+    items:
+      - name_es: "Corona"
+        name_en: "Corona"
+        price: 70
+      - name_es: "Victoria"
+        name_en: "Victoria"
+        price: 70
+      - name_es: "XX"
+        name_en: "XX"
+        price: 70

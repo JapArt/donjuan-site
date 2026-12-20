@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-6">
+        <div class="footer-logo mb-3">
+          {% include components/logo.html variant="light" %}
+        </div>
+        <p class="fs-6" style="color: rgba(254, 250, 238, 0.88); max-width: 34ch;">
+          Cocina tradicional mexicana para locales y visitantes en Isla Mujeres.
+          <em>Traditional Mexican taqueria for locals and tourists.</em>
+        </p>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <h2 class="footer-heading">Ubicación / Visit Us</h2>
+        <ul class="footer-list">
+          <li>{{ site.data.restaurant.location }}</li>
+          {% if site.data.restaurant.address != "" %}
+            <li>{{ site.data.restaurant.address }}</li>
+          {% endif %}
+          {% if site.data.restaurant.hours_breakfast != "" %}
+            <li>Desayunos: {{ site.data.restaurant.hours_breakfast }}</li>
+          {% endif %}
+          {% if site.data.restaurant.hours_evening != "" %}
+            <li>Tarde/Noche: {{ site.data.restaurant.hours_evening }}</li>
+          {% endif %}
+          {% if site.data.restaurant.phone != "" %}
+            <li><a href="tel:{{ site.data.restaurant.phone }}">{{ site.data.restaurant.phone }}</a></li>
+          {% endif %}
+          <li class="mt-2">
+            <a href="{{ site.data.restaurant.maps_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+              Abrir en Google Maps
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>&copy; {{ "now" | date: "%Y" }} {{ site.data.restaurant.name }} · Isla Mujeres</span>
+      <span>{{ site.data.restaurant.currency_note_es }} · {{ site.data.restaurant.currency_note_en }}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,87 @@
+<header class="site-header">
+  {% include components/garland.html %}
+
+  <div class="container">
+    <div class="hero-brand">
+      <a href="{{ '/' | relative_url }}" class="hero-logo" aria-label="{{ site.data.restaurant.name }} — Inicio">
+        {% include components/logo.html %}
+      </a>
+
+      <h1 class="visually-hidden">Taquería Don Juan — Menú en Isla Mujeres</h1>
+
+      <p class="hero-tagline">
+        “{{ site.data.restaurant.tagline_en }}”
+      </p>
+
+      <div class="hero-meta">
+        <span class="hero-meta-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <a href="{{ site.data.restaurant.maps_url }}" target="_blank" rel="noopener noreferrer">
+            {{ site.data.restaurant.location }}
+          </a>
+        </span>
+        <span class="hero-meta-item">
+          · {{ site.data.restaurant.currency_note_es }}
+        </span>
+      </div>
+
+      {% if page.show_switcher %}
+      <div class="menu-switcher-wrap">
+        <div class="menu-switcher" role="tablist" aria-label="Seleccionar menú / Select menu">
+          <button
+            type="button"
+            class="menu-tab"
+            role="tab"
+            id="tab-noche"
+            aria-controls="panel-noche"
+            aria-selected="{% if page.active_menu == 'noche' or page.active_menu == nil %}true{% else %}false{% endif %}"
+            data-menu-tab="noche"
+          >
+            <span>Comida y Cena</span>
+            <span class="menu-tab-sub">· Evening</span>
+          </button>
+          <button
+            type="button"
+            class="menu-tab"
+            role="tab"
+            id="tab-desayunos"
+            aria-controls="panel-desayunos"
+            aria-selected="{% if page.active_menu == 'desayunos' %}true{% else %}false{% endif %}"
+            data-menu-tab="desayunos"
+          >
+            <span>Desayunos</span>
+            <span class="menu-tab-sub">· Breakfast</span>
+          </button>
+          <button
+            type="button"
+            class="menu-tab"
+            role="tab"
+            id="tab-bebidas"
+            aria-controls="panel-bebidas"
+            aria-selected="{% if page.active_menu == 'bebidas' %}true{% else %}false{% endif %}"
+            data-menu-tab="bebidas"
+          >
+            <span>Bebidas</span>
+            <span class="menu-tab-sub">· Drinks</span>
+          </button>
+          <button
+            type="button"
+            class="menu-tab"
+            role="tab"
+            id="tab-alcohol"
+            aria-controls="panel-alcohol"
+            aria-selected="{% if page.active_menu == 'alcohol' %}true{% else %}false{% endif %}"
+            data-menu-tab="alcohol"
+          >
+            <span>Cócteles y Cervezas</span>
+            <span class="menu-tab-sub">· Cocktails & Beer</span>
+          </button>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</header>

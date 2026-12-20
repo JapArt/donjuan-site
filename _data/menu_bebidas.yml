@@ -1,0 +1,146 @@
+id: "bebidas"
+label_es: "Bebidas"
+label_en: "Drinks"
+subtitle_es: "Aguas frescas, refrescos, jugos, licuados, malteadas y café disponibles todo el día"
+subtitle_en: "Aguas frescas, sodas, juices, smoothies, milkshakes and coffee all day"
+note_es: "Precios en pesos mexicanos (MXN)"
+note_en: "Prices in Mexican Pesos (MXN)"
+
+categories:
+  - id: "aguas-refrescos"
+    title_es: "Aguas y Refrescos"
+    title_en: "Fresh Waters & Sodas"
+    accent: "cyan"
+    description_es: "Aguas frescas, limonadas, refrescos y bebidas para cualquier momento."
+    description_en: "Fresh aguas, lemonades, sodas and easy all-day refreshers."
+    layout: "drinks"
+    specials:
+      - name_es: "Limonada de Fresa"
+        name_en: "Strawberry Lemonade"
+        tagline: "Sweet and fun. Just like your first love."
+        price: 80
+        accent: "pink"
+        image: "/assets/images/menu/limonada-fresa.jpg"
+        image_alt: "Limonada de fresa fría con cereza y limón"
+      - name_es: "Agua de Mango"
+        name_en: "Fresh Mango Water"
+        tagline: "This is for cool people that is hot."
+        price: 80
+        accent: "gold"
+        image: "/assets/images/menu/agua-mango.jpg"
+        image_alt: "Agua de mango fresca con rodaja de limón"
+    items:
+      - name_es: "Jamaica"
+        name_en: "Hibiscus"
+        price: 50
+      - name_es: "Horchata"
+        name_en: "Rice milk"
+        price: 50
+      - name_es: "Limonada"
+        name_en: "Lemonade"
+        price: 60
+      - name_es: "Agua de Fresa"
+        name_en: "Strawberry Agua Fresca"
+        price: 80
+      - name_es: "Suero"
+        name_en: "Electrolyte Drink"
+        price: 60
+      - name_es: "Botella de Agua"
+        name_en: "Bottled Water"
+        price: 40
+    image: "/assets/images/menu/horchata.jpg"
+    image_alt: "Jarra y vasos de agua de horchata tradicional con canela"
+
+  - id: "refrescos"
+    title_es: "Refrescos"
+    title_en: "Sodas"
+    accent: "orange"
+    description_es: "Refrescos fríos para acompañar cualquier platillo."
+    description_en: "Cold sodas to enjoy with any meal."
+    layout: "drinks"
+    items:
+      - name_es: "Coca-Cola"
+        name_en: "Coca-Cola"
+        price: 50
+      - name_es: "Coca-Cola Light"
+        name_en: "Diet Coke"
+        price: 50
+      - name_es: "Coca-Cola Zero"
+        name_en: "Coca-Cola Zero"
+        price: 50
+      - name_es: "Fanta"
+        name_en: "Fanta"
+        price: 50
+      - name_es: "Fresca"
+        name_en: "Fresca"
+        price: 50
+      - name_es: "Manzana Mundet"
+        name_en: "Manzana Mundet"
+        price: 50
+      - name_es: "Mineral"
+        name_en: "Sparkling Water"
+        price: 50
+      - name_es: "Sprite"
+        name_en: "Sprite"
+        price: 50
+      - name_es: "Coca-Cola PET"
+        name_en: "Coca-Cola PET"
+        price: 50
+    secondary_image: "/assets/images/menu/refrescos.jpg"
+    secondary_image_alt: "Refrescos mexicanos: Sprite, Fanta, Coca-Cola, Sidral Mundet y Fresca"
+
+  - id: "malteadas-licuados"
+    title_es: "Malteadas y Licuados"
+    title_en: "Milkshakes & Smoothies"
+    accent: "pink"
+    description_es: "Malteadas cremosas, licuados y smoothies frutales."
+    description_en: "Creamy milkshakes, blended drinks and fruit smoothies."
+    layout: "drinks"
+    items:
+      - name_es: "Malteada de Chocolate"
+        name_en: "Chocolate Milkshake"
+        price: 115
+      - name_es: "Malteada de Fresa"
+        name_en: "Strawberry Milkshake"
+        price: 115
+      - name_es: "Malteada de Vainilla"
+        name_en: "Vanilla Milkshake"
+        price: 115
+      - name_es: "Malteada de Cookies & Cream"
+        name_en: "Cookies & Cream Milkshake"
+        price: 115
+      - name_es: "Smoothie"
+        name_en: "Smoothie"
+        price: 90
+      - name_es: "Licuado de Fresa"
+        name_en: "Strawberry Milk"
+        price: 90
+      - name_es: "Smoothie de Naranja y Fresa"
+        name_en: "Orange & Strawberry Smoothie"
+        price: 90
+      - name_es: "Smoothie de Mango"
+        name_en: "Mango Smoothie"
+        price: 90
+      - name_es: "Licuado de Plátano"
+        name_en: "Banana Milk"
+        price: 90
+      - name_es: "Licuado de Plátano y Chocomilk"
+        name_en: "Banana & Chocolate Milk"
+        price: 90
+    image: "/assets/images/menu/malteadas.jpg"
+    image_alt: "Malteadas de vainilla, chocolate y fresa con crema batida"
+
+  - id: "jugos-cafe"
+    title_es: "Jugos y Café"
+    title_en: "Juices & Coffee"
+    accent: "gold"
+    description_es: "Un jugo fresco o un café para empezar el día."
+    description_en: "Fresh juice or coffee to start the day."
+    layout: "drinks"
+    items:
+      - name_es: "Jugo de Naranja"
+        name_en: "Orange Juice"
+        price: 85
+      - name_es: "Café Americano"
+        name_en: "Americano Coffee"
+        price: 50

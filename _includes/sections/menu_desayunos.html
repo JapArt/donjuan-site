@@ -1,0 +1,221 @@
+{% assign menu = site.data.menu_desayunos %}
+
+<div class="category-nav-wrap" data-category-nav="desayunos" hidden>
+  <div class="container">
+    <nav class="category-nav" aria-label="Categorías del menú de desayunos">
+      {% for cat in menu.categories %}
+        <a
+          href="#cat-{{ cat.id }}"
+          class="category-pill accent-{{ cat.accent }}"
+          data-cat-link="{{ cat.id }}"
+        >
+          <span class="category-dot" aria-hidden="true"></span>
+          <span>{{ cat.title_es }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</div>
+
+<section
+  id="panel-desayunos"
+  class="menu-panel"
+  role="tabpanel"
+  aria-labelledby="tab-desayunos"
+  data-menu-panel="desayunos"
+  hidden
+>
+  <div class="container">
+    <div class="menu-panel-header">
+      <div>
+        <h2 class="font-display fs-2 fw-bold" style="color: #006970;">
+          {{ menu.label_es }}
+          <span class="font-script" style="color: #d40055; font-size: 0.9em;">· {{ menu.label_en }}</span>
+        </h2>
+        <p class="text-muted fs-6 mt-1">
+          {{ menu.subtitle_es }} — <em>{{ menu.note_es }} · {{ menu.note_en }}</em>
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ menu.pdf_url | relative_url }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Ver PDF Original
+        </a>
+      </div>
+    </div>
+
+    <div class="menu-filter-bar" data-filter-controls="desayunos">
+      <label class="search-box" aria-label="Buscar platillos en el menú de desayunos">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" placeholder="Buscar chilaquiles, omelette, smoothie..." data-menu-search="desayunos" />
+      </label>
+      <button type="button" class="filter-toggle" data-tag-filter="vegetarian" data-target-menu="desayunos" aria-pressed="false">
+        <span aria-hidden="true">🌿</span>
+        <span>Opción vegetariana</span>
+      </button>
+    </div>
+
+    <div class="empty-state" data-empty-state="desayunos" hidden>
+      <p class="fw-bold fs-4 text-secondary">No encontramos platillos con ese filtro.</p>
+      <p class="fs-6 mt-1">Prueba otra búsqueda o limpia los filtros.</p>
+    </div>
+
+    <div class="menu-category-grid">
+    {% for cat in menu.categories %}
+      <section
+        id="cat-{{ cat.id }}"
+        class="menu-section accent-{{ cat.accent }}{% if cat.highlight_bg %} is-highlight{% endif %}"
+        data-menu-section="desayunos"
+      >
+        <div class="menu-section-head">
+          <div class="menu-section-title-group">
+            <h3 class="menu-section-title">{{ cat.title_es }}</h3>
+            <span class="menu-section-sub">{{ cat.title_en }}</span>
+          </div>
+          <div class="diamond-divider" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        {% if cat.description_es %}
+          <p class="menu-section-desc">
+            {{ cat.description_es }}
+            {% if cat.description_en %}<em>{{ cat.description_en }}</em>{% endif %}
+          </p>
+        {% endif %}
+
+        {% if cat.layout == "breakfast_cards" %}
+          <div class="row g-3">
+            {% for item in cat.items %}
+              <div
+                class="col-12"
+                data-menu-item
+                data-search="{{ item.name_es | downcase }} {{ item.name_en | downcase }} {{ item.desc_es | downcase }} {{ item.desc_en | downcase }}"
+                data-tags="{{ item.tags | join: ' ' }}{% for v in item.variants %} {{ v.tags | join: ' ' }}{% endfor %}"
+              >
+                <article
+                  class="breakfast-card accent-{{ item.accent | default: cat.accent }}{% if item.highlight_bg %} is-soft-bg{% endif %}"
+                >
+                  <div class="breakfast-card-top">
+                    <div>
+                      <h4 class="font-display fs-4 fw-bold" style="color: var(--cat-text);">
+                        {{ item.name_es }}
+                      </h4>
+                      <span class="menu-item-en">{{ item.name_en }}</span>
+                    </div>
+                    {% if item.price %}
+                      <span class="price-pill">${{ item.price }}</span>
+                    {% endif %}
+                  </div>
+
+                  {% if item.desc_es %}
+                    <p class="menu-item-desc mt-2">
+                      {{ item.desc_es }}
+                      {% if item.desc_en %}<em>{{ item.desc_en }}</em>{% endif %}
+                    </p>
+                  {% endif %}
+
+                  {% if item.tags contains "vegetarian" %}
+                    <div class="mt-2">
+                      <span class="badge badge-veg">Vegetariano</span>
+                    </div>
+                  {% endif %}
+
+                  {% if item.variants %}
+                    <div class="menu-variants">
+                      {% for v in item.variants %}
+                        <div class="menu-variant">
+                          <span>
+                            <strong>{{ v.label_es }}</strong>
+                            <em class="text-muted">· {{ v.label_en }}</em>
+                          </span>
+                          <span class="price-pill" style="font-size: 0.95rem;">${{ v.price }}</span>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+
+                  {% if item.options %}
+                    <div class="option-chips">
+                      {% for opt in item.options %}
+                        <span class="option-chip">{{ opt }}</span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+
+                  {% if item.image %}
+                    <div class="breakfast-plate-wrap mt-auto">
+                      <img
+                        src="{{ item.image | relative_url }}"
+                        alt="{{ item.image_alt }}"
+                        class="breakfast-plate-img"
+                        loading="lazy"
+                      />
+                    </div>
+                  {% endif %}
+                </article>
+              </div>
+            {% endfor %}
+          </div>
+
+        {% elsif cat.layout == "breakfast_drinks" %}
+          <div class="menu-rows">
+            {% for item in cat.items %}
+              <div
+                class="menu-row"
+                data-menu-item
+                data-search="{{ item.name_es | downcase }} {{ item.name_en | downcase }} bebidas"
+                data-tags="vegetarian"
+              >
+                <div>
+                  <span class="menu-item-name">{{ item.name_es }}</span>
+                  <span class="menu-item-en">{{ item.name_en }}</span>
+                </div>
+                <span class="price-pill">${{ item.price }}</span>
+              </div>
+            {% endfor %}
+          </div>
+
+            {% if cat.featured_shake %}
+              <div
+                class="mt-4"
+                data-menu-item
+                data-search="malteadas milkshakes vainilla chocolate oreo"
+                data-tags="vegetarian"
+              >
+                <div class="breakfast-card accent-pink is-soft-bg text-center">
+                  <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+                    <div>
+                      <h4 class="font-display fs-3 fw-bold" style="color: var(--cat-text);">
+                        {{ cat.featured_shake.name_es }}
+                      </h4>
+                      <span class="menu-item-en">{{ cat.featured_shake.name_en }}</span>
+                    </div>
+                    <span class="price-pill fs-4">${{ cat.featured_shake.price }}</span>
+                  </div>
+                  <p class="fs-6 text-muted mb-3">
+                    <strong>{{ cat.featured_shake.desc_es }}</strong><br />
+                    <em>{{ cat.featured_shake.desc_en }}</em>
+                  </p>
+                  <img
+                    src="{{ cat.featured_shake.image | relative_url }}"
+                    alt="{{ cat.featured_shake.image_alt }}"
+                    class="menu-feature-photo mx-auto"
+                    style="max-height: 240px;"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            {% endif %}
+        {% endif %}
+      </section>
+    {% endfor %}
+    </div>
+  </div>
+</section>

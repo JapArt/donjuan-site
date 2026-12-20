@@ -1,0 +1,344 @@
+id: "noche"
+label_es: "Comida y Cena"
+label_en: "Evening Menu"
+subtitle_es: "Tacos al pastor, burritos, gringas, nachos, tortas y fajitas"
+subtitle_en: "Traditional Mexican tacos, burritos, gringas, nachos, tortas & fajitas"
+pdf_url: "/images/donjuan-menu.pdf"
+note_es: "* Camarón / Shrimp"
+note_en: "Precios en pesos mexicanos (MXN) · Prices in MXN"
+
+categories:
+  - id: "entradas"
+    title_es: "Entradas"
+    title_en: "Starters & Sides"
+    accent: "cyan"
+    description_es: "Para abrir el apetito y compartir al centro."
+    description_en: "Classic Mexican starters and sides to share."
+    layout: "items_list"
+    items:
+      - name_es: "Guacamole"
+        name_en: "Guacamole"
+        desc_es: "Aguacate, jitomate, cebolla, sal y pimienta."
+        desc_en: "Avocado, tomato, onion, salt and pepper."
+        price: 175
+        image: "/images/products/guacamole-receta-casera_e8b1c2fb_1200x1200.jpg"
+        image_alt: "Guacamole fresco servido en cazuela de barro con totopos"
+        tags:
+          - "vegetarian"
+      - name_es: "Queso Fundido"
+        name_en: "Melted Cheese"
+        desc_es: "Delicioso queso fundido acompañado con tortillas de harina."
+        desc_en: "Delicious melted cheese served with flour tortillas."
+        image: "/images/products/queso-fundido-web.jpg"
+        image_alt: "Queso fundido con chorizo en cazuela de barro"
+        variants:
+          - label_es: "Natural"
+            label_en: "Plain"
+            price: 175
+            tags:
+              - "vegetarian"
+          - label_es: "Con Chorizo"
+            label_en: "With Chorizo"
+            price: 195
+      - name_es: "Frijoles Charros"
+        name_en: "Charro Beans"
+        desc_es: "Tradicionales frijoles con todo el sabor mexicano (chorizo y tocino)."
+        desc_en: "Traditional beans with all the Mexican flavor (chorizo & bacon)."
+        variants:
+          - label_es: "Sencillo"
+            label_en: "Regular"
+            price: 80
+      - name_es: "Orden de Arroz"
+        name_en: "Side of Rice"
+        price: 60
+        image: "/images/products/como-cocinar-arroz-blanco.jpg"
+        image_alt: "Orden de arroz blanco"
+        tags:
+          - "vegetarian"
+      - name_es: "Papas Gajo"
+        name_en: "Baked Potato Wedges"
+        price: 90
+        image: "/images/products/patatas-gajo-3.webp"
+        image_alt: "Papas gajo"
+        tags:
+          - "vegetarian"
+  - id: "tacos"
+    title_es: "Tacos"
+    title_en: "Tacos"
+    accent: "orange"
+    highlight_bg: true
+    badge_es: "Tortilla!"
+    description_es: "Elige tu tortilla favorita: maíz o harina."
+    description_en: "Choose your favorite tortilla: corn or flour."
+    image: "/assets/images/menu/tacos-pastor.png"
+    image_alt: "Tacos al pastor recién preparados con piña, cebolla y cilantro"
+    layout: "tacos_matrix"
+    columns:
+      - label_es: "Maíz"
+        label_en: "Corn"
+      - label_es: "Harina"
+        label_en: "Flour"
+    rows:
+      - name_es: "Pastor"
+        name_en: "Marinated Pork"
+        prices:
+          - 35
+          - 45
+      - name_es: "Pollo"
+        name_en: "Chicken"
+        prices:
+          - 35
+          - 45
+      - name_es: "Chorizo"
+        name_en: "Sausage"
+        prices:
+          - 35
+          - 45
+      - name_es: "Chuleta"
+        name_en: "Pork Chop"
+        prices:
+          - 35
+          - 45
+      - name_es: "Quesadilla"
+        name_en: "Quesadilla"
+        prices:
+          - 35
+          - 45
+      - name_es: "Taco Vegetariano"
+        name_en: "Vegetarian Taco"
+        prices:
+          - 35
+          - 45
+        tags:
+          - "vegetarian"
+      - name_es: "Bistec"
+        name_en: "Steak"
+        prices:
+          - 45
+          - 55
+      - name_es: "Arrachera"
+        name_en: "Skirt Steak"
+        prices:
+          - 55
+          - 65
+      - name_es: "Camarón*"
+        name_en: "Shrimp* (Orden de 3)"
+        note_es: "Orden de 3"
+        prices:
+          - 200
+          - 230
+        tags:
+          - "seafood"
+    extra:
+      name_es: "Queso Extra"
+      name_en: "Extra Cheese"
+      price: 10
+
+  - id: "hamburguesa"
+    title_es: "Hamburguesa"
+    title_en: "Burger"
+    accent: "gold"
+    description_es: "Una hamburguesa completa, servida con papas gajo."
+    description_en: "A loaded burger served with potato wedges."
+    layout: "items_list"
+    items:
+      - name_es: "Hamburguesa"
+        name_en: "Burger"
+        highlight: true
+        hide_title: true
+        accent_override: "gold"
+        desc_es: "Carne de res, jamón, queso, pepinillos, lechuga, jitomate y cebolla. Acompañada de papas gajo."
+        desc_en: "Beef, ham, cheese, pickles, lettuce, tomato and onion. Served with potato wedges."
+        price: 180
+
+  - id: "burritos"
+    title_es: "Burritos"
+    title_en: "Burritos"
+    accent: "pink"
+    description_es: "Carne, cebolla, pimiento, frijoles y queso."
+    description_en: "Meat, onion, pepper, beans and cheese."
+    image: "/assets/images/menu/burrito.jpg"
+    image_alt: "Burrito dorado relleno de carne, frijoles, pimiento y queso derretido"
+    layout: "protein_tiers"
+    tiers:
+      - name_es: "Pastor"
+        name_en: "Marinated Pork"
+        price: 230
+      - name_es: "Pollo"
+        name_en: "Chicken"
+        price: 230
+      - name_es: "Chorizo"
+        name_en: "Sausage"
+        price: 230
+      - name_es: "Chuleta"
+        name_en: "Pork Chop"
+        price: 230
+      - name_es: "Burrito Vegetariano"
+        name_en: "Vegetarian Burrito"
+        price: 230
+        tags:
+          - "vegetarian"
+      - name_es: "Bistec"
+        name_en: "Steak"
+        price: 270
+      - name_es: "Arrachera"
+        name_en: "Skirt Steak"
+        price: 300
+      - name_es: "Camarón*"
+        name_en: "Shrimp*"
+        price: 320
+        tags:
+          - "seafood"
+
+  - id: "gringas"
+    title_es: "Gringas"
+    title_en: "Gringas"
+    accent: "indigo"
+    description_es: "Tortillas de harina rellenas de queso y carne."
+    description_en: "Flour tortillas filled with cheese and meat."
+    image: "/assets/images/menu/gringas.jpg"
+    image_alt: "Gringas doradas en tortilla de harina con queso, carne, limón y salsa roja"
+    layout: "protein_tiers"
+    tiers:
+      - name_es: "Pastor"
+        name_en: "Marinated Pork"
+        price: 100
+      - name_es: "Pollo"
+        name_en: "Chicken"
+        price: 100
+      - name_es: "Chorizo"
+        name_en: "Sausage"
+        price: 100
+      - name_es: "Chuleta"
+        name_en: "Pork Chop"
+        price: 100
+      - name_es: "Gringa Vegetariana"
+        name_en: "Vegetarian Gringa"
+        price: 100
+        tags:
+          - "vegetarian"
+      - name_es: "Bistec"
+        name_en: "Steak"
+        price: 120
+      - name_es: "Arrachera"
+        name_en: "Skirt Steak"
+        price: 140
+      - name_es: "Camarón*"
+        name_en: "Shrimp*"
+        price: 160
+        tags:
+          - "seafood"
+
+  - id: "nachos"
+    title_es: "Nachos"
+    title_en: "Nachos"
+    accent: "crimson"
+    description_es: "Carne, cebolla, frijoles, queso y guacamole."
+    description_en: "Meat, onion, beans, cheese and guacamole."
+    image: "/assets/images/menu/nachos.jpg"
+    image_alt: "Nachos con queso derretido, carne, jalapeños y guacamole"
+    layout: "protein_tiers"
+    tiers:
+      - name_es: "Pastor"
+        name_en: "Marinated Pork"
+        price: 220
+      - name_es: "Pollo"
+        name_en: "Chicken"
+        price: 220
+      - name_es: "Chorizo"
+        name_en: "Sausage"
+        price: 220
+      - name_es: "Chuleta"
+        name_en: "Pork Chop"
+        price: 220
+      - name_es: "Nachos Vegetarianos"
+        name_en: "Vegetarian Nachos"
+        price: 220
+        tags:
+          - "vegetarian"
+      - name_es: "Bistec"
+        name_en: "Steak"
+        price: 260
+      - name_es: "Arrachera"
+        name_en: "Skirt Steak"
+        price: 300
+      - name_es: "Camarón*"
+        name_en: "Shrimp*"
+        price: 310
+        tags:
+          - "seafood"
+
+  - id: "tortas"
+    title_es: "Tortas"
+    title_en: "Mexican Sandwiches"
+    accent: "orange"
+    highlight_bg: true
+    description_es: "Servidas con guacamole, frijol, lechuga y mayonesa."
+    description_en: "Served with delicious guacamole, lettuce, beans and mayonnaise."
+    layout: "protein_tiers"
+    tiers:
+      - name_es: "Pastor"
+        name_en: "Marinated Pork"
+        price: 120
+      - name_es: "Pollo"
+        name_en: "Chicken"
+        price: 120
+      - name_es: "Chorizo"
+        name_en: "Sausage"
+        price: 120
+      - name_es: "Chuleta"
+        name_en: "Pork Chop"
+        price: 120
+      - name_es: "Torta Vegetariana"
+        name_en: "Vegetarian Torta"
+        price: 120
+        tags:
+          - "vegetarian"
+      - name_es: "Bistec"
+        name_en: "Steak"
+        price: 160
+      - name_es: "Arrachera"
+        name_en: "Skirt Steak"
+        price: 190
+      - name_es: "Camarón*"
+        name_en: "Shrimp*"
+        price: 220
+        tags:
+          - "seafood"
+
+  - id: "fajitas"
+    title_es: "Fajitas"
+    title_en: "Fajitas"
+    accent: "gold"
+    description_es: "Carne, cebolla, pimiento y queso. Servidas con tortillas."
+    description_en: "Meat, onion, pepper and cheese. Served with tortillas."
+    layout: "protein_tiers"
+    tiers:
+      - name_es: "Pastor"
+        name_en: "Marinated Pork"
+        price: 190
+      - name_es: "Pollo"
+        name_en: "Chicken"
+        price: 190
+      - name_es: "Chorizo"
+        name_en: "Sausage"
+        price: 190
+      - name_es: "Chuleta"
+        name_en: "Pork Chop"
+        price: 190
+      - name_es: "Vegetariano"
+        name_en: "Veggie"
+        price: 190
+        tags:
+          - "vegetarian"
+      - name_es: "Bistec"
+        name_en: "Steak"
+        price: 220
+      - name_es: "Arrachera"
+        name_en: "Skirt Steak"
+        price: 260
+      - name_es: "Camarón*"
+        name_en: "Shrimp*"
+        price: 280
+        tags:
+          - "seafood"

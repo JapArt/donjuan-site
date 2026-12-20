@@ -1,0 +1,36 @@
+// =============================================================================
+// Cards
+// =============================================================================
+
+.card {
+  background-color: $surface;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+}
+
+.card-body {
+  padding: 1.15rem;
+
+  @include media-up($breakpoint-md) {
+    padding: 1.35rem;
+  }
+}
+
+.card-title {
+  font-family: $font-display;
+  font-weight: 800;
+  color: var(--cat-text, $dj-brown);
+}
+
+.card-text {
+  color: $dj-muted;
+  font-size: 0.95rem;
+}
+
+.card-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}

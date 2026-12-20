@@ -1,0 +1,57 @@
+// =============================================================================
+// Site Footer
+// =============================================================================
+
+.site-footer {
+  position: relative;
+  background-color: $dj-purple;
+  color: $dj-cream;
+  padding: 2.75rem 0 2rem;
+  margin-top: 3rem;
+  border-top: 8px solid $fiesta-cyan;
+
+  a {
+    color: $dj-cream;
+    text-decoration-color: rgba(254, 250, 238, 0.45);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration-color: $fiesta-gold;
+    }
+  }
+}
+
+.footer-logo {
+  width: 210px;
+  max-width: 100%;
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.footer-heading {
+  font-family: $font-condensed;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $fiesta-cyan;
+  margin-bottom: 0.75rem;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(254, 250, 238, 0.18);
+  font-size: 0.85rem;
+  color: rgba(254, 250, 238, 0.82);
+}

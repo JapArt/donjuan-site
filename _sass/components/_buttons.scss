@@ -1,0 +1,99 @@
+// =============================================================================
+// Buttons
+// =============================================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border-radius: $border-radius-pill;
+  border: 2px solid transparent;
+  font-family: $font-family-base;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.btn-primary {
+  background-color: $fiesta-orange;
+  color: #ffffff;
+
+  &:hover {
+    background-color: $fiesta-pink;
+  }
+}
+
+.btn-secondary {
+  background-color: $dj-purple;
+  color: $dj-cream;
+
+  &:hover {
+    background-color: $dj-purple-dark;
+  }
+}
+
+.btn-outline-primary {
+  background-color: transparent;
+  border-color: $fiesta-orange;
+  color: $accent-orange-text;
+
+  &:hover {
+    background-color: $fiesta-orange;
+    color: #ffffff;
+  }
+}
+
+.btn-outline-secondary {
+  background-color: #ffffff;
+  border-color: $border-color;
+  color: $dj-purple;
+
+  &:hover {
+    border-color: $fiesta-cyan;
+    background-color: #ebf8ff;
+  }
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  border-color: rgba(254, 250, 238, 0.55);
+  color: $dj-cream;
+
+  &:hover {
+    background-color: $dj-cream;
+    border-color: $dj-cream;
+    color: $dj-purple;
+  }
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  min-height: 50px;
+  padding: 0.7rem 1.5rem;
+  font-size: 1.05rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-disabled,
+.btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}

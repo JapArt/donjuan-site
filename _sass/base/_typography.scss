@@ -1,0 +1,52 @@
+// =============================================================================
+// Typography
+// =============================================================================
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $body-color;
+  background-color: $body-bg;
+}
+
+.font-display {
+  font-family: $font-display;
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+}
+
+.font-script {
+  font-family: $font-script;
+  font-style: italic;
+}
+
+.font-condensed {
+  font-family: $font-condensed;
+}
+
+.text-start { text-align: left; }
+.text-center { text-align: center; }
+.text-end { text-align: right; }
+
+.text-primary { color: $primary; }
+.text-secondary { color: $secondary; }
+.text-success { color: $success; }
+.text-danger { color: $danger; }
+.text-muted { color: $dj-muted; }
+
+.fw-light { font-weight: 300; }
+.fw-normal { font-weight: 400; }
+.fw-medium { font-weight: 600; }
+.fw-semibold { font-weight: 700; }
+.fw-bold { font-weight: 800; }
+
+.fs-1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; }
+.fs-2 { font-size: clamp(1.65rem, 3.6vw, 2.35rem); line-height: 1.12; }
+.fs-3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.2; }
+.fs-4 { font-size: 1.2rem; line-height: 1.3; }
+.fs-5 { font-size: 1.05rem; line-height: 1.4; }
+.fs-6 { font-size: 0.9rem; line-height: 1.45; }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

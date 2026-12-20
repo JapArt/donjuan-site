@@ -1,0 +1,420 @@
+{% assign menu = site.data.menu_noche %}
+
+<div class="category-nav-wrap" data-category-nav="noche">
+  <div class="container">
+    <nav class="category-nav" aria-label="Categorías del menú de comida y cena">
+      {% for cat in menu.categories %}
+        <a
+          href="#cat-{{ cat.id }}"
+          class="category-pill accent-{{ cat.accent }}"
+          data-cat-link="{{ cat.id }}"
+        >
+          <span class="category-dot" aria-hidden="true"></span>
+          <span>{{ cat.title_es }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</div>
+
+<section
+  id="panel-noche"
+  class="menu-panel"
+  role="tabpanel"
+  aria-labelledby="tab-noche"
+  data-menu-panel="noche"
+>
+  <div class="container">
+    <div class="menu-panel-header">
+      <div>
+        <h2 class="font-display fs-2 fw-bold text-secondary">
+          {{ menu.label_es }}
+          <span class="font-script text-primary" style="font-size: 0.85em;">· {{ menu.label_en }}</span>
+        </h2>
+        <p class="text-muted fs-6 mt-1">
+          {{ menu.subtitle_es }} — <em>{{ menu.note_es }} · {{ menu.note_en }}</em>
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ menu.pdf_url | relative_url }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Ver PDF Original
+        </a>
+      </div>
+    </div>
+
+    <div class="menu-filter-bar" data-filter-controls="noche">
+      <label class="search-box" aria-label="Buscar platillos en el menú de noche">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" placeholder="Buscar tacos, burritos, camarón..." data-menu-search="noche" />
+      </label>
+    </div>
+
+    <div class="empty-state" data-empty-state="noche" hidden>
+      <p class="fw-bold fs-4 text-secondary">No encontramos platillos con ese filtro.</p>
+      <p class="fs-6 mt-1">Prueba otra búsqueda o limpia los filtros.</p>
+    </div>
+
+    <div class="menu-category-grid">
+    {% for cat in menu.categories %}
+      <section
+        id="cat-{{ cat.id }}"
+        class="menu-section accent-{{ cat.accent }}{% if cat.highlight_bg %} is-highlight{% endif %}"
+        data-menu-section="noche"
+      >
+        <div class="menu-section-head">
+          <div class="menu-section-title-group">
+            <h3 class="menu-section-title">{{ cat.title_es }}</h3>
+            {% if cat.badge_es %}
+              <span class="font-script fs-4" style="color: var(--cat-text);">{{ cat.badge_es }}</span>
+            {% elsif cat.subtitle_script %}
+              <span class="menu-section-sub">{{ cat.subtitle_script }}</span>
+            {% elsif cat.title_en != cat.title_es %}
+              <span class="menu-section-sub">{{ cat.title_en }}</span>
+            {% endif %}
+          </div>
+          <div class="diamond-divider" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        {% if cat.description_es %}
+          <p class="menu-section-desc">
+            {{ cat.description_es }}
+            {% if cat.description_en %}<em>{{ cat.description_en }}</em>{% endif %}
+          </p>
+        {% endif %}
+
+        {% if cat.layout == "tacos_matrix" %}
+          {% if cat.image %}
+            <img
+              src="{{ cat.image | relative_url }}"
+              alt="{{ cat.image_alt }}"
+              class="menu-feature-photo taco-matrix-image mb-3"
+              loading="lazy"
+            />
+          {% endif %}
+          <div class="taco-matrix-wrap">
+                <table class="taco-matrix">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        Proteína / Opción
+                        <span class="col-sub">Choice of filling</span>
+                      </th>
+                      {% for col in cat.columns %}
+                        <th scope="col">
+                          {{ col.label_es }}
+                          <span class="col-sub">{{ col.label_en }}</span>
+                        </th>
+                      {% endfor %}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in cat.rows %}
+                      <tr
+                        data-menu-item
+                        data-search="{{ row.name_es | downcase }} {{ row.name_en | downcase }} tacos"
+                        data-tags="{{ row.tags | join: ' ' }}"
+                      >
+                        <td>
+                          <div class="menu-item-name">
+                            {{ row.name_es }}
+                            {% if row.note_es %}
+                              <span class="badge badge-seafood ms-1">{{ row.note_es }}</span>
+                            {% endif %}
+                          </div>
+                          <span class="menu-item-en">{{ row.name_en }}</span>
+                          {% if row.tags contains "vegetarian" %}
+                            <span class="badge badge-veg mt-1">{% if row.name_es contains "·" %}Opción Vegetariana{% else %}Vegetariano{% endif %}</span>
+                          {% endif %}
+                        </td>
+                        {% for p in row.prices %}
+                          <td class="price-cell">${{ p }}</td>
+                        {% endfor %}
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                  {% if cat.extra %}
+                    <tfoot>
+                      <tr
+                        data-menu-item
+                        data-search="{{ cat.extra.name_es | downcase }} {{ cat.extra.name_en | downcase }}"
+                        data-tags="vegetarian"
+                      >
+                        <td colspan="2">
+                          {{ cat.extra.name_es }}
+                          <span class="col-sub" style="display: inline; margin-left: 0.35rem;">/ {{ cat.extra.name_en }}</span>
+                        </td>
+                        <td class="tabular-nums">+${{ cat.extra.price }}</td>
+                      </tr>
+                    </tfoot>
+                  {% endif %}
+                </table>
+          </div>
+
+        {% elsif cat.layout == "items_list" %}
+          <div class="menu-rows">
+            {% for item in cat.items %}
+              {% if item.highlight %}
+                <div
+                  class="burger-callout accent-{{ item.accent_override | default: 'gold' }}"
+                  data-menu-item
+                  data-search="{{ item.name_es | downcase }} {{ item.name_en | downcase }} {{ item.desc_es | downcase }}"
+                  data-tags="{{ item.tags | join: ' ' }}"
+                >
+                  <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                      {% unless item.hide_title %}
+                        <h4 class="font-display fs-3 fw-bold" style="color: var(--cat-text);">
+                          {{ item.name_es }}
+                          <span class="font-script fs-5 text-muted" style="font-weight: 700;">· {{ item.name_en }}</span>
+                        </h4>
+                      {% endunless %}
+                      <p class="menu-item-desc">
+                        {{ item.desc_es }}
+                        <em>{{ item.desc_en }}</em>
+                      </p>
+                    </div>
+                    <span class="price-tag fs-3">${{ item.price }}</span>
+                  </div>
+                </div>
+              {% else %}
+                <div
+                  class="menu-row"
+                  data-menu-item
+                  data-search="{{ item.name_es | downcase }} {{ item.name_en | downcase }} {{ item.desc_es | downcase }} {{ item.desc_en | downcase }}"
+                  data-tags="{{ item.tags | join: ' ' }}{% for v in item.variants %} {{ v.tags | join: ' ' }}{% endfor %}"
+                >
+                  <div class="d-flex align-items-start gap-3 flex-grow-1">
+                    {% if item.image %}
+                      <img
+                        src="{{ item.image | relative_url }}"
+                        alt="{{ item.image_alt }}"
+                        class="menu-item-thumb"
+                        loading="lazy"
+                      />
+                    {% endif %}
+                    <div class="flex-grow-1">
+                      <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                          <span class="menu-item-name">{{ item.name_es }}</span>
+                          {% if item.name_en and item.name_en != item.name_es %}
+                            <span class="menu-item-en">{{ item.name_en }}</span>
+                          {% endif %}
+                        </div>
+                        {% if item.price %}
+                          <span class="price-tag">${{ item.price }}</span>
+                        {% endif %}
+                      </div>
+                      {% if item.desc_es %}
+                        <p class="menu-item-desc">
+                          {{ item.desc_es }}
+                          {% if item.desc_en %}<em>{{ item.desc_en }}</em>{% endif %}
+                        </p>
+                      {% endif %}
+                      {% if item.tags contains "vegetarian" %}
+                        <span class="badge badge-veg mt-2">Vegetariano</span>
+                      {% endif %}
+                      {% if item.variants %}
+                        <div class="menu-variants">
+                          {% for v in item.variants %}
+                            <div class="menu-variant">
+                              <span>
+                                <strong>{{ v.label_es }}</strong>
+                                <em class="text-muted">· {{ v.label_en }}</em>
+                              </span>
+                              <span class="price-tag">${{ v.price }}</span>
+                            </div>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+        {% elsif cat.layout == "protein_tiers" %}
+          <div class="row g-4 align-items-center">
+            {% if cat.id == "gringas" and cat.image %}
+              <div class="col-12">
+                <img
+                  src="{{ cat.image | relative_url }}"
+                  alt="{{ cat.image_alt }}"
+                  class="menu-feature-photo mb-3"
+                  loading="lazy"
+                />
+              </div>
+            {% endif %}
+            <div class="col-12 {% if cat.image and cat.id != "gringas" %}col-lg-8{% endif %}">
+              <div class="menu-rows">
+                {% for tier in cat.tiers %}
+                  <div
+                    class="menu-row"
+                    data-menu-item
+                    data-search="{{ cat.title_es | downcase }} {{ tier.name_es | downcase }} {{ tier.name_en | downcase }}"
+                    data-tags="{{ tier.tags | join: ' ' }}"
+                  >
+                    <div>
+                      <div class="menu-item-name">{{ tier.name_es }}</div>
+                      <span class="menu-item-en">{{ tier.name_en }}</span>
+                      <div class="d-flex flex-wrap gap-1 mt-1">
+                        {% if tier.tags contains "vegetarian" %}
+                          <span class="badge badge-veg">{% if tier.name_es contains "·" %}Opción Vegetariana{% else %}Vegetariano{% endif %}</span>
+                        {% endif %}
+                        {% if tier.tags contains "seafood" %}
+                          <span class="badge badge-seafood">Camarón / Shrimp</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <span class="price-tag fs-3">${{ tier.price }}</span>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% if cat.image and cat.id != "gringas" %}
+              <div class="col-12 col-lg-4">
+                <img
+                  src="{{ cat.image | relative_url }}"
+                  alt="{{ cat.image_alt }}"
+                  class="menu-feature-photo"
+                  loading="lazy"
+                />
+              </div>
+            {% endif %}
+          </div>
+
+        {% elsif cat.layout == "drinks" %}
+          {% if cat.specials %}
+            <div class="row g-3 mb-4">
+              {% for sp in cat.specials %}
+                <div
+                  class="col-12"
+                  data-menu-item
+                  data-search="{{ sp.name_es | downcase }} {{ sp.name_en | downcase }} bebidas"
+                  data-tags="vegetarian"
+                >
+                  <div
+                    class="special-drink-card accent-{{ sp.accent }}"
+                  >
+                    <img src="{{ sp.image | relative_url }}" alt="{{ sp.image_alt }}" loading="lazy" />
+                    <div class="flex-grow-1">
+                      <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                          <div class="special-drink-name">{{ sp.name_es }}</div>
+                          <span class="menu-item-en">{{ sp.name_en }}</span>
+                        </div>
+                        <span class="price-tag fs-3">${{ sp.price }}</span>
+                      </div>
+                      <p class="fs-6 text-muted mt-1"><em>“{{ sp.tagline }}”</em></p>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="menu-rows">
+                {% for item in cat.items %}
+                  <div
+                    class="menu-row"
+                    data-menu-item
+                    data-search="{{ item.name_es | downcase }} {{ item.name_en | downcase }} bebidas"
+                    data-tags="vegetarian"
+                  >
+                    {% if item.image %}
+                      <img
+                        src="{{ item.image }}"
+                        alt="{{ item.image_alt | default: item.name_es }}"
+                        class="menu-item-thumb"
+                        loading="lazy"
+                      />
+                    {% endif %}
+                    <div class="flex-grow-1">
+                      <span class="menu-item-name">{{ item.name_es }}</span>
+                      <span class="menu-item-en">{{ item.name_en }}</span>
+                    </div>
+                    <span class="price-tag">${{ item.price }}</span>
+                  </div>
+                {% endfor %}
+          </div>
+          <div class="row g-2 mt-3">
+            {% if cat.image %}
+              <div class="col-6">
+                <img
+                  src="{{ cat.image | relative_url }}"
+                  alt="{{ cat.image_alt }}"
+                  class="menu-feature-photo"
+                  style="height: 170px;"
+                  loading="lazy"
+                />
+              </div>
+            {% endif %}
+            {% if cat.secondary_image %}
+              <div class="col-6">
+                <img
+                  src="{{ cat.secondary_image | relative_url }}"
+                  alt="{{ cat.secondary_image_alt }}"
+                  class="menu-feature-photo"
+                  style="height: 170px; object-fit: contain; background: #fff;"
+                  loading="lazy"
+                />
+              </div>
+            {% endif %}
+          </div>
+
+        {% elsif cat.layout == "flavors" %}
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-7">
+              <div
+                data-menu-item
+                data-search="malteadas milkshakes chocolate fresa vainilla cookies cream"
+                data-tags="vegetarian"
+              >
+                <div class="flavor-list">
+                  {% for fl in cat.flavors %}
+                    <span class="flavor-pill">
+                      {{ fl.name_es }}{% if fl.name_en != fl.name_es %} · {{ fl.name_en }}{% endif %}
+                    </span>
+                  {% endfor %}
+                </div>
+                {% if cat.price %}
+                  <div class="d-flex align-items-center gap-3 mt-3">
+                    <span class="price-tag fs-2">${{ cat.price }}</span>
+                    <span class="fs-6 text-muted">c/u · each (MXN)</span>
+                  </div>
+                {% elsif cat.price_note_es %}
+                  <p class="fs-6 text-muted mt-3">
+                    <strong>{{ cat.price_note_es }}</strong><br />
+                    <em>{{ cat.price_note_en }}</em>
+                  </p>
+                {% endif %}
+              </div>
+            </div>
+            {% if cat.image %}
+              <div class="col-12 col-md-5">
+                <img
+                  src="{{ cat.image | relative_url }}"
+                  alt="{{ cat.image_alt }}"
+                  class="menu-feature-photo"
+                  style="max-height: 240px;"
+                  loading="lazy"
+                />
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </section>
+    {% endfor %}
+    </div>
+
+  </div>
+</section>

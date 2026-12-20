@@ -1,0 +1,25 @@
+# Site settings for Taqueria Don Juan - Isla Mujeres
+title: "Taqueria Don Juan"
+subtitle: "Isla Mujeres"
+description: >-
+  Auténtica taquería mexicana en Isla Mujeres. Descubre nuestro menú de
+  desayunos, tacos al pastor, burritos, gringas, nachos, tortas, fajitas y
+  bebidas frescas. Traditional Mexican taqueria for locals and tourists.
+lang: es
+baseurl: ""
+url: ""
+
+# Build settings (custom SCSS design system, no heavy theme overrides)
+plugins:
+  - jekyll-feed
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+exclude:
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/bundle

@@ -1,0 +1,97 @@
+// =============================================================================
+// Taqueria Don Juan Design Tokens & Variables
+// Extracted directly from donjuan-logo.svg, donjuan-menu.pdf & donjuan-desayunos.pdf
+// =============================================================================
+
+// Brand Core Colors (from logo)
+$dj-brown: #572b14;
+$dj-brown-dark: #3d1d0c;
+$dj-terracotta: #cc663b;
+$dj-purple: #2c1f59;
+$dj-purple-dark: #201540;
+$dj-cream: #fefaee;
+$dj-cream-warm: #fcfcbc;
+$dj-yellow-highlight: #fcf880;
+$dj-ink: #251d38;
+$dj-muted: #6b5a70;
+
+// Fiesta Accent Palette (vivid decorative values from PDFs)
+$fiesta-gold: #f8a008;
+$fiesta-orange: #f07010;
+$fiesta-cyan: #00a8e8;
+$fiesta-teal: #009098;
+$fiesta-teal-bright: #00c0c8;
+$fiesta-pink: #e80060;
+$fiesta-magenta: #f040a8;
+$fiesta-crimson: #e81040;
+$fiesta-indigo: #504898;
+
+// Accessible Text/Price Variants (WCAG AA on white / #fefaee / #fcfcbc)
+$accent-orange-text: #b84a00;
+$accent-gold-text: #8f5700;
+$accent-cyan-text: #006c96;
+$accent-teal-text: #006970;
+$accent-pink-text: #c20050;
+$accent-magenta-text: #a51e6e;
+$accent-crimson-text: #ba0c33;
+$accent-indigo-text: #443c86;
+
+// Semantic Bootstrap-like Palette
+$primary: $fiesta-orange;
+$secondary: $dj-purple;
+$success: #1a7a4c;
+$danger: $accent-crimson-text;
+$warning: $fiesta-gold;
+$info: $fiesta-teal;
+
+$body-bg: #fffefa;
+$body-color: $dj-ink;
+$surface: #ffffff;
+$border-color: #f0dcc7;
+
+// Typography
+$font-display: "Fraunces", Georgia, serif;
+$font-script: "Lobster Two", Georgia, serif;
+$font-condensed: "Oswald", "Arial Narrow", sans-serif;
+$font-family-base: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+$font-size-base: 1rem;
+$line-height-base: 1.55;
+
+// Spacing scale (rem)
+$spacers: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 3rem,
+);
+
+// Borders & Radius
+$border-radius-sm: 0.5rem;
+$border-radius: 0.875rem;
+$border-radius-lg: 1.25rem;
+$border-radius-pill: 999px;
+
+// Shadows (subtle, warm)
+$shadow-sm: 0 3px 12px rgba(44, 31, 89, 0.08);
+$shadow-md: 0 10px 28px rgba(44, 31, 89, 0.12);
+
+// Breakpoints (mobile-first)
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+);
+
+// Z-index layers
+$z-sticky: 20;
+$z-header: 30;
