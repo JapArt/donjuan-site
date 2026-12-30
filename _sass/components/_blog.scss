@@ -1,23 +1,4 @@
 // =============================================================================
-<<<<<<< HEAD
-// Blog — visitor guides (long-form articles)
-// =============================================================================
-
-.blog-post {
-  max-width: 760px;
-  padding-top: 2.5rem;
-  padding-bottom: 3rem;
-}
-
-.blog-post-kicker {
-  font-family: $font-condensed;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 1rem;
-
-  a {
-    color: $accent-orange-text;
-=======
 // Blog Index & Article Pages
 // =============================================================================
 
@@ -28,6 +9,7 @@
 }
 
 .blog-subtitle {
+  display: block;
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
   margin-top: 0.25rem;
 }
@@ -125,6 +107,12 @@
   }
 }
 
+.blog-card-subtitle {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: $dj-muted;
+}
+
 .blog-card-excerpt {
   font-size: 0.93rem;
   color: $dj-ink;
@@ -173,7 +161,6 @@
 
   a {
     color: $accent-teal-text;
->>>>>>> b380d7f (opencode changes)
     text-decoration: none;
 
     &:hover {
@@ -182,51 +169,6 @@
   }
 }
 
-<<<<<<< HEAD
-.blog-post-header h1 {
-  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
-  line-height: 1.12;
-}
-
-.blog-post-subtitle {
-  font-size: 1.15rem;
-  color: $dj-muted;
-  margin-top: 0.75rem;
-}
-
-.blog-post-meta {
-  color: $dj-muted;
-  font-size: 0.95rem;
-  margin-top: 1rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 2px solid $border-color;
-}
-
-.blog-post-body {
-  font-size: 1.08rem;
-  line-height: 1.7;
-
-  h2 {
-    font-family: $font-display;
-    font-weight: 800;
-    color: $secondary;
-    font-size: 1.55rem;
-    margin-top: 2.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  h3 {
-    font-family: $font-display;
-    font-weight: 700;
-    color: $dj-brown;
-    font-size: 1.2rem;
-    margin-top: 1.75rem;
-    margin-bottom: 0.5rem;
-  }
-
-  p {
-    margin-bottom: 1rem;
-=======
 .post-kicker {
   font-family: $font-condensed;
   font-size: 0.9rem;
@@ -242,6 +184,13 @@
   font-weight: 900;
   line-height: 1.08;
   color: $dj-purple;
+}
+
+.post-subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: $dj-muted;
 }
 
 .post-lead {
@@ -281,6 +230,7 @@
   font-size: 1.05rem;
   line-height: 1.75;
   color: $dj-ink;
+  overflow-wrap: break-word;
 
   > * + * {
     margin-top: 1rem;
@@ -301,19 +251,10 @@
     font-size: 1.3rem;
     font-weight: 800;
     color: $dj-purple;
->>>>>>> b380d7f (opencode changes)
   }
 
   ul,
   ol {
-<<<<<<< HEAD
-    margin-bottom: 1rem;
-    padding-left: 1.4rem;
-  }
-
-  li {
-    margin-bottom: 0.4rem;
-=======
     padding-left: 1.4rem;
     list-style: disc;
   }
@@ -339,6 +280,7 @@
 
   strong {
     font-weight: 800;
+    color: $dj-brown-dark;
   }
 
   blockquote {
@@ -364,91 +306,34 @@
     margin-top: 0.4rem;
     font-size: 0.85rem;
     color: $dj-muted;
->>>>>>> b380d7f (opencode changes)
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-<<<<<<< HEAD
-    margin: 1.25rem 0;
-    font-size: 1rem;
-  }
-
-  th,
-  td {
-    text-align: left;
-    padding: 0.55rem 0.75rem;
-    border-bottom: 1px solid $border-color;
-  }
-
-  th {
-    font-family: $font-condensed;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: $secondary;
-  }
-
-  td:last-child,
-  th:last-child {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  strong {
-    color: $dj-brown-dark;
-  }
-}
-
-.blog-post-footer {
-  margin-top: 3rem;
-}
-
-.blog-index {
-  max-width: 860px;
-  padding-top: 2.5rem;
-  padding-bottom: 3rem;
-}
-
-.blog-card {
-  display: block;
-  background: $surface;
-  border: 1px solid $border-color;
-  border-radius: $border-radius-lg;
-  box-shadow: $shadow-sm;
-  padding: 1.5rem;
-  margin-top: 1.25rem;
-  text-decoration: none;
-  color: inherit;
-
-  &:hover {
-    box-shadow: $shadow-md;
-  }
-
-  h2 {
-    font-size: 1.45rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .blog-card-meta {
-    color: $dj-muted;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-  }
-}
-=======
+    margin-block: 1.25rem;
+    font-size: 0.98rem;
 
     th,
     td {
-      padding: 0.65rem 0.75rem;
+      padding: 0.6rem 0.75rem;
       border: 1px solid $border-color;
       text-align: left;
+      vertical-align: top;
     }
 
     th {
       background-color: $dj-cream;
       color: $dj-brown;
+      font-family: $font-condensed;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    td:last-child,
+    th:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
     }
   }
 }
@@ -548,4 +433,3 @@
   font-weight: 800;
   color: $dj-purple;
 }
->>>>>>> b380d7f (opencode changes)

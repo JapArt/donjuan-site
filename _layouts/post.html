@@ -2,57 +2,9 @@
 layout: default
 ---
 
-<<<<<<< HEAD
-<article class="container blog-post">
-  <header class="blog-post-header">
-    <p class="blog-post-kicker">
-      <a href="{{ '/blog/' | relative_url }}">← Blog · Guías para visitantes / Visitor Guides</a>
-    </p>
-    <h1 class="font-display fw-bold text-secondary">{{ page.title }}</h1>
-    {% if page.subtitle %}
-      <p class="blog-post-subtitle">{{ page.subtitle }}</p>
-    {% endif %}
-    <p class="blog-post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      {% if page.updated %} · Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%B %-d, %Y" }}</time>{% endif %}
-      · Taquería Don Juan, Isla Mujeres
-    </p>
-  </header>
+{% assign is_english = false %}
+{% if page.lang == 'en' %}{% assign is_english = true %}{% endif %}
 
-  <div class="blog-post-body">
-    {{ content }}
-  </div>
-
-  <footer class="blog-post-footer">
-    <div class="info-strip">
-      <h2 class="font-display fs-3 fw-bold text-secondary">¿Hambre? · Hungry?</h2>
-      <p class="text-muted fs-5 mt-2">
-        Estamos en el Centro de Isla Mujeres, a unos minutos caminando del ferry:
-        tacos al pastor desde $35 MXN, todos los días de 8:00am a 11:30pm.
-        <em>Find us in Centro, a short walk from the ferry — tacos al pastor from $35 MXN, open daily 8:00am–11:30pm.</em>
-      </p>
-      <p class="mt-3 d-flex flex-wrap gap-2">
-        <a class="btn btn-primary btn-lg" href="{{ '/' | relative_url }}">Ver el menú / See the menu</a>
-        <a class="btn btn-outline-secondary btn-lg" href="{{ site.data.restaurant.maps_url }}" target="_blank" rel="noopener noreferrer">Google Maps</a>
-      </p>
-    </div>
-  </footer>
-</article>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ page.title | jsonify }},
-  "description": {{ page.description | jsonify }},
-  "datePublished": "{{ page.date | date_to_xmlschema }}",
-  {% if page.updated %}"dateModified": "{{ page.updated | date_to_xmlschema }}",{% endif %}
-  "inLanguage": "{{ page.lang | default: 'en' }}",
-  "author": { "@type": "Restaurant", "name": "Taquería Don Juan", "address": "C. Bravo, Centro, 77400 Isla Mujeres, Q.R., México" },
-  "publisher": { "@type": "Restaurant", "name": "Taquería Don Juan" }
-}
-</script>
-=======
 <article class="post">
   <header class="post-header container">
     <nav class="post-breadcrumbs" aria-label="Miga de pan / Breadcrumb">
@@ -63,11 +15,17 @@ layout: default
 
     {% if page.category %}
       <p class="post-kicker">{{ page.category }}</p>
+    {% elsif is_english %}
+      <p class="post-kicker">Visitor Guide · Isla Mujeres</p>
     {% else %}
       <p class="post-kicker">Blog · Isla Mujeres</p>
     {% endif %}
 
     <h1 class="post-title font-display">{{ page.title }}</h1>
+
+    {% if page.subtitle %}
+      <p class="post-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
 
     {% if page.description %}
       <p class="post-lead">{{ page.description }}</p>
@@ -75,15 +33,22 @@ layout: default
 
     <div class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%d %B %Y" }}
+        {{ page.date | date: "%-d %B %Y" }}
       </time>
+      {% if page.updated %}
+        <span aria-hidden="true">·</span>
+        <span>
+          {% if is_english %}Updated{% else %}Actualizado{% endif %}
+          <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%-d %B %Y" }}</time>
+        </span>
+      {% endif %}
       {% assign post_author = page.author | default: site.data.restaurant.name %}
       <span aria-hidden="true">·</span>
       <span>{{ post_author }}</span>
       {% assign words = content | number_of_words %}
       {% assign read_minutes = words | divided_by: 200 | plus: 1 %}
       <span aria-hidden="true">·</span>
-      <span>{{ read_minutes }} min de lectura</span>
+      <span>{% if is_english %}{{ read_minutes }} min read{% else %}{{ read_minutes }} min de lectura{% endif %}</span>
     </div>
   </header>
 
@@ -114,21 +79,27 @@ layout: default
 
     <aside class="post-cta" aria-label="Visítanos / Visit us">
       <div>
-        <p class="post-cta-title font-display">¿Listo para probar la comida real?</p>
+        <p class="post-cta-title font-display">
+          {% if is_english %}Hungry? Visit us in Centro{% else %}¿Hambre? Visítanos en el Centro{% endif %}
+        </p>
         <p class="post-cta-text">
-          Visita {{ site.data.restaurant.name }} en {{ site.data.restaurant.address }}.
-          <span lang="en">Ready for authentic Mexican food? Find us in downtown Isla Mujeres.</span>
+          {{ site.data.restaurant.name }} · {{ site.data.restaurant.address }}.
+          <span lang="en">
+            Find us in Centro, a short walk from the ferry. Prices in MXN.
+          </span>
         </p>
       </div>
       <div class="post-cta-actions">
-        <a href="{{ '/' | relative_url }}#noche" class="btn btn-primary">Ver el menú / View menu</a>
+        <a href="{{ '/' | relative_url }}#noche" class="btn btn-primary">
+          {% if is_english %}See the menu{% else %}Ver el menú / View menu{% endif %}
+        </a>
         <a
           href="{{ site.data.restaurant.maps_url }}"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-outline-secondary"
         >
-          Cómo llegar / Directions
+          Google Maps
         </a>
       </div>
     </aside>
@@ -136,21 +107,20 @@ layout: default
     <nav class="post-pager" aria-label="Más artículos / More posts">
       {% if page.previous.url %}
         <a class="post-pager-link" href="{{ page.previous.url | relative_url }}">
-          <span class="post-pager-label">← Artículo anterior / Previous</span>
+          <span class="post-pager-label">← {% if is_english %}Previous article{% else %}Artículo anterior / Previous{% endif %}</span>
           <span class="post-pager-title">{{ page.previous.title }}</span>
         </a>
       {% endif %}
       {% if page.next.url %}
         <a class="post-pager-link post-pager-link-next" href="{{ page.next.url | relative_url }}">
-          <span class="post-pager-label">Siguiente artículo / Next →</span>
+          <span class="post-pager-label">{% if is_english %}Next article →{% else %}Siguiente artículo / Next →{% endif %}</span>
           <span class="post-pager-title">{{ page.next.title }}</span>
         </a>
       {% endif %}
     </nav>
 
     <p class="mt-4">
-      <a href="{{ '/blog/' | relative_url }}">← Volver al blog / Back to blog</a>
+      <a href="{{ '/blog/' | relative_url }}">← {% if is_english %}Back to blog{% else %}Volver al blog / Back to blog{% endif %}</a>
     </p>
   </div>
 </article>
->>>>>>> b380d7f (opencode changes)

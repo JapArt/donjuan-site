@@ -3,9 +3,6 @@
 
   <div class="container">
     <div class="hero-brand">
-      <a href="{{ '/' | relative_url }}" class="hero-logo" aria-label="{{ site.data.restaurant.name }} — Inicio">
-        {% include components/logo.html %}
-      </a>
 
       <h1 class="visually-hidden">Taquería Don Juan — Menú en Isla Mujeres</h1>
 
@@ -19,26 +16,6 @@
           Authentic Mexican tacos, breakfast and fresh drinks in downtown Isla Mujeres.
         </span>
       </p>
-
-      <div class="hero-actions">
-        <a href="#noche" class="btn btn-primary">
-          Ver menú
-          <span class="btn-alt" lang="en">Menu</span>
-        </a>
-        <a
-          href="{{ site.data.restaurant.maps_url }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-outline-secondary"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          Cómo llegar
-          <span class="btn-alt" lang="en">Directions</span>
-        </a>
-      </div>
 
       <div class="hero-facts" aria-label="Información útil / Helpful info">
         <span class="hero-fact">
