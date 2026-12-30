@@ -1,0 +1,34 @@
+---
+layout: default
+title: Blog · Guías para visitantes
+description: >-
+  Guías honestas para visitar Isla Mujeres: precios reales del ferry, cuánto
+  cuesta un día en la isla, qué comer y cómo moverte. Honest Isla Mujeres
+  visitor guides with real prices in pesos.
+---
+
+<section class="container blog-index">
+  <p class="blog-post-kicker">
+    <a href="{{ '/' | relative_url }}">← Menú / Menu</a>
+  </p>
+  <h1 class="font-display fw-bold text-secondary" style="font-size: clamp(1.9rem, 4.5vw, 2.7rem);">
+    Blog · Guías para visitantes
+    <span class="font-script text-primary" style="font-size: 0.7em;">· Visitor Guides</span>
+  </h1>
+  <p class="text-muted fs-5 mt-2">
+    Respuestas directas y precios reales en pesos para planear tu visita a Isla Mujeres,
+    escritas por gente que vive y trabaja en la isla.
+    <em>Straight answers and real prices in pesos to plan your Isla Mujeres trip,
+    written by people who live and work on the island.</em>
+  </p>
+
+  {% for post in site.posts %}
+    <a class="blog-card" href="{{ post.url | relative_url }}">
+      <p class="blog-card-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+      </p>
+      <h2 class="font-display fw-bold text-secondary">{{ post.title }}</h2>
+      <p class="text-muted">{{ post.description }}</p>
+    </a>
+  {% endfor %}
+</section>

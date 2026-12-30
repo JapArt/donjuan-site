@@ -7,7 +7,10 @@ description: >-
   bebidas frescas. Traditional Mexican taqueria for locals and tourists.
 lang: es
 baseurl: ""
-url: ""
+url: "https://www.isladonjuan.com"
+
+# Blog posts: /blog/2027/01/isla-mujeres-day-trip-cost/
+permalink: /blog/:year/:month/:title/
 
 # Build settings (custom SCSS design system, no heavy theme overrides)
 plugins:
