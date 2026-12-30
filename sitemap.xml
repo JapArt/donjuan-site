@@ -1,0 +1,28 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for page in site.pages %}
+{% assign last_char = page.url | slice: -1, 1 %}
+{% assign page_ext = page.url | split: '.' | last %}
+{% if page.url != '/404.html' and page.sitemap != false and page.noindex != true %}
+{% if last_char == '/' or page_ext == 'html' %}
+  <url>
+    <loc>{{ page.url | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>{% if page.url == '/' %}1.0{% else %}0.7{% endif %}</priority>
+  </url>
+{% endif %}
+{% endif %}
+{% endfor %}
+{% for post in site.posts %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+{% endfor %}
+</urlset>

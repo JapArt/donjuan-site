@@ -2,6 +2,7 @@
 layout: default
 ---
 
+<<<<<<< HEAD
 <article class="container blog-post">
   <header class="blog-post-header">
     <p class="blog-post-kicker">
@@ -51,3 +52,105 @@ layout: default
   "publisher": { "@type": "Restaurant", "name": "Taquería Don Juan" }
 }
 </script>
+=======
+<article class="post">
+  <header class="post-header container">
+    <nav class="post-breadcrumbs" aria-label="Miga de pan / Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    </nav>
+
+    {% if page.category %}
+      <p class="post-kicker">{{ page.category }}</p>
+    {% else %}
+      <p class="post-kicker">Blog · Isla Mujeres</p>
+    {% endif %}
+
+    <h1 class="post-title font-display">{{ page.title }}</h1>
+
+    {% if page.description %}
+      <p class="post-lead">{{ page.description }}</p>
+    {% endif %}
+
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">
+        {{ page.date | date: "%d %B %Y" }}
+      </time>
+      {% assign post_author = page.author | default: site.data.restaurant.name %}
+      <span aria-hidden="true">·</span>
+      <span>{{ post_author }}</span>
+      {% assign words = content | number_of_words %}
+      {% assign read_minutes = words | divided_by: 200 | plus: 1 %}
+      <span aria-hidden="true">·</span>
+      <span>{{ read_minutes }} min de lectura</span>
+    </div>
+  </header>
+
+  {% if page.image %}
+    <figure class="post-hero container">
+      <img
+        src="{{ page.image | relative_url }}"
+        alt="{{ page.image_alt | default: page.title }}"
+        width="1200"
+        height="630"
+        loading="eager"
+      />
+    </figure>
+  {% endif %}
+
+  <div class="container">
+    <div class="post-content">
+      {{ content }}
+    </div>
+
+    {% if page.tags.size > 0 %}
+      <footer class="post-tags" aria-label="Etiquetas / Tags">
+        {% for tag in page.tags %}
+          <span class="badge badge-popular">{{ tag }}</span>
+        {% endfor %}
+      </footer>
+    {% endif %}
+
+    <aside class="post-cta" aria-label="Visítanos / Visit us">
+      <div>
+        <p class="post-cta-title font-display">¿Listo para probar la comida real?</p>
+        <p class="post-cta-text">
+          Visita {{ site.data.restaurant.name }} en {{ site.data.restaurant.address }}.
+          <span lang="en">Ready for authentic Mexican food? Find us in downtown Isla Mujeres.</span>
+        </p>
+      </div>
+      <div class="post-cta-actions">
+        <a href="{{ '/' | relative_url }}#noche" class="btn btn-primary">Ver el menú / View menu</a>
+        <a
+          href="{{ site.data.restaurant.maps_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-secondary"
+        >
+          Cómo llegar / Directions
+        </a>
+      </div>
+    </aside>
+
+    <nav class="post-pager" aria-label="Más artículos / More posts">
+      {% if page.previous.url %}
+        <a class="post-pager-link" href="{{ page.previous.url | relative_url }}">
+          <span class="post-pager-label">← Artículo anterior / Previous</span>
+          <span class="post-pager-title">{{ page.previous.title }}</span>
+        </a>
+      {% endif %}
+      {% if page.next.url %}
+        <a class="post-pager-link post-pager-link-next" href="{{ page.next.url | relative_url }}">
+          <span class="post-pager-label">Siguiente artículo / Next →</span>
+          <span class="post-pager-title">{{ page.next.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+
+    <p class="mt-4">
+      <a href="{{ '/blog/' | relative_url }}">← Volver al blog / Back to blog</a>
+    </p>
+  </div>
+</article>
+>>>>>>> b380d7f (opencode changes)

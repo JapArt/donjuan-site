@@ -40,12 +40,12 @@
   align-items: center;
   text-align: center;
   padding-top: 0.75rem;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .hero-logo {
   display: inline-block;
-  width: min(310px, 80vw);
+  width: min(195px, 58vw);
   text-decoration: none;
 
   svg {
@@ -57,9 +57,66 @@
 .hero-tagline {
   font-family: $font-script;
   font-style: italic;
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
   color: $accent-pink-text;
   margin-top: 0.1rem;
+}
+
+.hero-intro {
+  max-width: 46rem;
+  font-size: 1rem;
+  color: $dj-ink;
+
+  .hero-intro-en {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    color: $dj-muted;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.hero-actions .btn-alt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.75rem;
+  max-width: 54rem;
+  margin-top: 0.15rem;
+}
+
+.hero-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.85);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: $dj-purple;
+
+  svg {
+    flex-shrink: 0;
+    color: $accent-teal-text;
+  }
 }
 
 .hero-meta {
@@ -67,8 +124,8 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem 1rem;
-  font-size: 0.875rem;
+  gap: 0.4rem 1rem;
+  font-size: 0.85rem;
   color: $dj-purple;
 }
 

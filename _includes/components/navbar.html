@@ -1,0 +1,71 @@
+<nav class="site-nav" aria-label="Navegación principal / Main navigation">
+  <div class="container nav-inner">
+    <a href="{{ '/' | relative_url }}" class="nav-brand" aria-label="{{ site.data.restaurant.name }} — Inicio">
+      <span class="nav-logo">{% include components/logo.html %}</span>
+    </a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      data-nav-toggle
+    >
+      <span class="visually-hidden">Abrir menú / Open menu</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <div class="nav-menu" id="primary-nav" data-nav-menu>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="{{ '/' | relative_url }}#noche">
+            <span>Menú</span>
+            <span class="nav-link-alt" lang="en">Menu</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="{{ '/' | relative_url }}#desayunos">
+            <span>Desayunos</span>
+            <span class="nav-link-alt" lang="en">Breakfast</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="{{ '/' | relative_url }}#bebidas">
+            <span>Bebidas</span>
+            <span class="nav-link-alt" lang="en">Drinks</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="{{ '/' | relative_url }}#ubicacion">
+            <span>Ubicación</span>
+            <span class="nav-link-alt" lang="en">Find Us</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link{% if page.url == '/blog/' or page.collection == 'posts' %} is-current{% endif %}" href="{{ '/blog/' | relative_url }}">
+            <span>Blog</span>
+            <span class="nav-link-alt" lang="en">Guides</span>
+          </a>
+        </li>
+      </ul>
+
+      <a
+        href="{{ site.data.restaurant.maps_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm nav-cta"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Cómo llegar</span>
+        <span class="nav-link-alt" lang="en">Directions</span>
+      </a>
+    </div>
+  </div>
+</nav>

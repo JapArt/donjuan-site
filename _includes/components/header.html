@@ -13,6 +13,56 @@
         “{{ site.data.restaurant.tagline_en }}”
       </p>
 
+      <p class="hero-intro">
+        Tacos al pastor, desayunos y bebidas frescas en el centro de Isla Mujeres.
+        <span class="hero-intro-en" lang="en">
+          Authentic Mexican tacos, breakfast and fresh drinks in downtown Isla Mujeres.
+        </span>
+      </p>
+
+      <div class="hero-actions">
+        <a href="#noche" class="btn btn-primary">
+          Ver menú
+          <span class="btn-alt" lang="en">Menu</span>
+        </a>
+        <a
+          href="{{ site.data.restaurant.maps_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-secondary"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Cómo llegar
+          <span class="btn-alt" lang="en">Directions</span>
+        </a>
+      </div>
+
+      <div class="hero-facts" aria-label="Información útil / Helpful info">
+        <span class="hero-fact">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+          Desayunos / Breakfast: {{ site.data.restaurant.hours_breakfast }}
+        </span>
+        <span class="hero-fact">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+          Comida y cena / Evening: {{ site.data.restaurant.hours_evening }}
+        </span>
+        <span class="hero-fact">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+          Precios en MXN · Prices in MXN
+        </span>
+      </div>
+
       <div class="hero-meta">
         <span class="hero-meta-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -24,7 +74,7 @@
           </a>
         </span>
         <span class="hero-meta-item">
-          · {{ site.data.restaurant.currency_note_es }}
+          · {{ site.data.restaurant.address }}
         </span>
       </div>
 

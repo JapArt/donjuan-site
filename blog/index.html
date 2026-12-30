@@ -1,5 +1,6 @@
 ---
 layout: default
+<<<<<<< HEAD
 title: Blog · Guías para visitantes
 description: >-
   Guías honestas para visitar Isla Mujeres: precios reales del ferry, cuánto
@@ -31,4 +32,78 @@ description: >-
       <p class="text-muted">{{ post.description }}</p>
     </a>
   {% endfor %}
+=======
+title: "Blog"
+description: "Guías para visitantes, recomendaciones de platillos y sabores de Isla Mujeres en Taquería Don Juan. Tourist guides, menu tips and local flavor in Isla Mujeres."
+permalink: /blog/
+---
+
+<section class="container pt-5 pb-5">
+  <header class="blog-header">
+    <h1 class="font-display fs-1 fw-bold text-secondary">Blog</h1>
+    <p class="blog-subtitle font-script text-primary">Guías y sabores de Isla Mujeres</p>
+    <p class="blog-intro">
+      Consejos para visitantes, qué pedir en el menú y pequeños sabores de Isla Mujeres.
+      <span lang="en">Travel tips, menu favorites and local flavor for your visit to Isla Mujeres.</span>
+    </p>
+  </header>
+
+  {% if site.posts.size > 0 %}
+    <div class="blog-grid">
+      {% for post in site.posts %}
+        <article class="blog-card">
+          {% if post.image %}
+            <a href="{{ post.url | relative_url }}" class="blog-card-image" tabindex="-1" aria-hidden="true">
+              <img
+                src="{{ post.image | relative_url }}"
+                alt="{{ post.image_alt | default: post.title }}"
+                loading="lazy"
+                width="600"
+                height="360"
+              />
+            </a>
+          {% endif %}
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">
+                {{ post.date | date: "%d %B %Y" }}
+              </time>
+              {% assign words = post.content | number_of_words %}
+              {% assign read_minutes = words | divided_by: 200 | plus: 1 %}
+              <span aria-hidden="true">·</span>
+              <span>{{ read_minutes }} min</span>
+            </div>
+            <h2 class="blog-card-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h2>
+            <p class="blog-card-excerpt">
+              {{ post.description | default: post.excerpt | strip_html | truncate: 150 }}
+            </p>
+            <a href="{{ post.url | relative_url }}" class="blog-card-link">
+              Leer más / Read more →
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="blog-empty">
+      <p class="fs-5 fw-bold text-secondary">Próximamente / Coming soon</p>
+      <p class="text-muted mt-2">
+        Estamos preparando guías para visitantes. Mientras tanto, explora el menú o encuentra cómo llegar.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+        <a href="{{ '/' | relative_url }}#noche" class="btn btn-primary">Ver el menú / View menu</a>
+        <a
+          href="{{ site.data.restaurant.maps_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-secondary"
+        >
+          Cómo llegar / Directions
+        </a>
+      </div>
+    </div>
+  {% endif %}
+>>>>>>> b380d7f (opencode changes)
 </section>

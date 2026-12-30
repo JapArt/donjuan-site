@@ -1,0 +1,171 @@
+// =============================================================================
+// Sticky Navigation Bar
+// =============================================================================
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: $z-nav;
+  background-color: rgba(255, 254, 250, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(0, 168, 232, 0.45);
+}
+
+.nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+
+  @include media-up($breakpoint-md) {
+    min-height: 64px;
+  }
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  padding-block: 0.25rem;
+
+  &:focus-visible {
+    @include focus-ring($fiesta-teal);
+  }
+}
+
+.nav-logo {
+  display: block;
+  width: 96px;
+
+  svg {
+    width: 100%;
+    height: auto;
+  }
+
+  @include media-up($breakpoint-md) {
+    width: 112px;
+  }
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid $border-color;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: $dj-brown;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $fiesta-orange;
+    color: $accent-orange-text;
+  }
+
+  @include media-up($breakpoint-lg) {
+    display: none;
+  }
+}
+
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 0 1rem;
+  background-color: #fffefa;
+  border-bottom: 2px solid rgba(0, 168, 232, 0.45);
+  box-shadow: $shadow-md;
+
+  &.is-open {
+    display: flex;
+  }
+
+  @include media-up($breakpoint-lg) {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+    background-color: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+
+  @include media-up($breakpoint-lg) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.15rem;
+  }
+}
+
+.nav-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid $border-color;
+  color: $dj-purple;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: $accent-orange-text;
+    background-color: $dj-cream;
+  }
+
+  &.is-current {
+    color: $accent-teal-text;
+  }
+
+  @include media-up($breakpoint-lg) {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 3px solid transparent;
+    font-size: 0.9rem;
+
+    &:hover {
+      background-color: transparent;
+      border-bottom-color: $fiesta-orange;
+    }
+  }
+}
+
+.nav-link-alt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: $dj-muted;
+}
+
+.nav-cta {
+  align-self: stretch;
+  justify-content: center;
+
+  .nav-link-alt {
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  @include media-up($breakpoint-lg) {
+    align-self: auto;
+    flex-shrink: 0;
+  }
+}

@@ -1,4 +1,5 @@
 // =============================================================================
+<<<<<<< HEAD
 // Blog — visitor guides (long-form articles)
 // =============================================================================
 
@@ -16,6 +17,163 @@
 
   a {
     color: $accent-orange-text;
+=======
+// Blog Index & Article Pages
+// =============================================================================
+
+.blog-header {
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.blog-subtitle {
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  margin-top: 0.25rem;
+}
+
+.blog-intro {
+  margin-top: 0.85rem;
+  color: $dj-ink;
+
+  span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.92rem;
+    color: $dj-muted;
+  }
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1040px;
+  margin-inline: auto;
+
+  @include media-up($breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include media-up($breakpoint-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $surface;
+  border: 1.5px solid $border-color;
+  border-top: 4px solid $fiesta-orange;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    border-top-color: $fiesta-pink;
+    box-shadow: $shadow-md;
+  }
+}
+
+.blog-card-image {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid $border-color;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.blog-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 1.15rem;
+}
+
+.blog-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $dj-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.blog-card-title {
+  font-family: $font-display;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+
+  a {
+    color: $dj-purple;
+    text-decoration: none;
+
+    &:hover {
+      color: $accent-orange-text;
+      text-decoration: underline;
+    }
+  }
+}
+
+.blog-card-excerpt {
+  font-size: 0.93rem;
+  color: $dj-ink;
+}
+
+.blog-card-link {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: $accent-teal-text;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.blog-empty {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: $surface;
+  border: 1.5px solid $border-color;
+  border-top: 4px solid $fiesta-cyan;
+  border-radius: 0;
+}
+
+// Article page
+.post-header {
+  max-width: 50rem;
+  padding-top: 2.5rem;
+  text-align: center;
+}
+
+.post-breadcrumbs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $dj-muted;
+
+  a {
+    color: $accent-teal-text;
+>>>>>>> b380d7f (opencode changes)
     text-decoration: none;
 
     &:hover {
@@ -24,6 +182,7 @@
   }
 }
 
+<<<<<<< HEAD
 .blog-post-header h1 {
   font-size: clamp(1.9rem, 4.5vw, 2.7rem);
   line-height: 1.12;
@@ -67,21 +226,151 @@
 
   p {
     margin-bottom: 1rem;
+=======
+.post-kicker {
+  font-family: $font-condensed;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent-pink-text;
+}
+
+.post-title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: $dj-purple;
+}
+
+.post-lead {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: $dj-ink;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $dj-muted;
+}
+
+.post-hero {
+  max-width: 60rem;
+  margin-top: 1.75rem;
+
+  img {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: cover;
+    border: 1.5px solid $border-color;
+    border-radius: 0;
+  }
+}
+
+.post-content {
+  max-width: 44rem;
+  margin: 2.25rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: $dj-ink;
+
+  > * + * {
+    margin-top: 1rem;
+  }
+
+  h2 {
+    margin-top: 2.25rem;
+    font-family: $font-display;
+    font-size: clamp(1.5rem, 3vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: $dj-brown;
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+    font-family: $font-display;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: $dj-purple;
+>>>>>>> b380d7f (opencode changes)
   }
 
   ul,
   ol {
+<<<<<<< HEAD
     margin-bottom: 1rem;
     padding-left: 1.4rem;
   }
 
   li {
     margin-bottom: 0.4rem;
+=======
+    padding-left: 1.4rem;
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  a {
+    color: $accent-teal-text;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $accent-orange-text;
+    }
+  }
+
+  strong {
+    font-weight: 800;
+  }
+
+  blockquote {
+    padding: 0.85rem 1.25rem;
+    border-left: 5px solid $fiesta-orange;
+    background-color: $dj-cream;
+    font-style: italic;
+    color: $dj-brown;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border: 1.5px solid $border-color;
+    border-radius: 0;
+  }
+
+  figure {
+    margin-block: 1.5rem;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: $dj-muted;
+>>>>>>> b380d7f (opencode changes)
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
+<<<<<<< HEAD
     margin: 1.25rem 0;
     font-size: 1rem;
   }
@@ -148,3 +437,115 @@
     margin-bottom: 0.5rem;
   }
 }
+=======
+
+    th,
+    td {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid $border-color;
+      text-align: left;
+    }
+
+    th {
+      background-color: $dj-cream;
+      color: $dj-brown;
+    }
+  }
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 44rem;
+  margin: 2rem auto 0;
+}
+
+.post-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 50rem;
+  margin: 2.5rem auto 0;
+  padding: 1.5rem;
+  background-color: $dj-cream;
+  border: 1.5px solid $border-color;
+  border-left: 6px solid $fiesta-orange;
+  border-radius: 0;
+
+  @include media-up($breakpoint-md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.post-cta-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: $dj-brown;
+}
+
+.post-cta-text {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: $dj-ink;
+
+  span {
+    display: block;
+    color: $dj-muted;
+  }
+}
+
+.post-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.post-pager {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: 50rem;
+  margin: 2.5rem auto 0;
+
+  @include media-up($breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.post-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+  border: 1.5px solid $border-color;
+  border-radius: 0;
+  background-color: $surface;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $fiesta-orange;
+  }
+}
+
+.post-pager-link-next {
+  text-align: right;
+}
+
+.post-pager-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $dj-muted;
+}
+
+.post-pager-title {
+  font-family: $font-display;
+  font-weight: 800;
+  color: $dj-purple;
+}
+>>>>>>> b380d7f (opencode changes)

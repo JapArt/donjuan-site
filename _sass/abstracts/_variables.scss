@@ -68,11 +68,11 @@ $spacers: (
   5: 3rem,
 );
 
-// Borders & Radius
-$border-radius-sm: 0.5rem;
-$border-radius: 0.875rem;
-$border-radius-lg: 1.25rem;
-$border-radius-pill: 999px;
+// Borders & Radius (flat, sharp edges design system)
+$border-radius-sm: 0;
+$border-radius: 0;
+$border-radius-lg: 0;
+$border-radius-pill: 0;
 
 // Shadows (subtle, warm)
 $shadow-sm: 0 3px 12px rgba(44, 31, 89, 0.08);
@@ -95,3 +95,4 @@ $container-max-widths: (
 // Z-index layers
 $z-sticky: 20;
 $z-header: 30;
+$z-nav: 40;

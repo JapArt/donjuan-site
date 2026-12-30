@@ -1,5 +1,5 @@
 # Site settings for Taqueria Don Juan - Isla Mujeres
-title: "Taqueria Don Juan"
+title: "Taquería Don Juan"
 subtitle: "Isla Mujeres"
 description: >-
   Auténtica taquería mexicana en Isla Mujeres. Descubre nuestro menú de
@@ -7,10 +7,26 @@ description: >-
   bebidas frescas. Traditional Mexican taqueria for locals and tourists.
 lang: es
 baseurl: ""
+<<<<<<< HEAD
 url: "https://www.isladonjuan.com"
 
 # Blog posts: /blog/2027/01/isla-mujeres-day-trip-cost/
 permalink: /blog/:year/:month/:title/
+=======
+# Production URL, used for canonical URLs, Open Graph, JSON-LD and sitemap.
+# Example: "https://www.taqueriadonjuan.com" (no trailing slash).
+url: ""
+og_image: "/images/products/guacamole-receta-casera_e8b1c2fb_1200x1200.jpg"
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Taquería Don Juan"
+      permalink: "/blog/:title/"
+>>>>>>> b380d7f (opencode changes)
 
 # Build settings (custom SCSS design system, no heavy theme overrides)
 plugins:
@@ -25,4 +41,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - mise.toml
   - vendor/bundle
